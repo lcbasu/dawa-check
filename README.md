@@ -70,13 +70,13 @@ flowchart TB
     subgraph OPS["Setup, once, from your machine"]
         S1["1. scripts/setup-aws.sh<br/>IAM roles, app, secrets.<br/>Account read from your credentials."]
         S2["2. aws amplifygen3 deploy<br/>migrations + build"]
-        S3["3. scripts/backfill.sh, from India<br/>fetches CDSCO alerts since 2019,<br/>pushes them to the app"]
+        S3["3. scripts/backfill.sh<br/>app pulls CDSCO alerts since 2019"]
         S1 --> S2 --> S3
     end
 
     PHONE(["People, on any phone"])
 
-    subgraph AMP["AWS Amplify Gen 3 app: dawa-check, in your AWS account"]
+    subgraph AMP["AWS Amplify Gen 3 app: dawa-check, ap-south-1 Mumbai"]
         WAF["Managed firewall + HTTPS"]
         WEB["Static site<br/>React + Vite"]
         API["Server on /api<br/>Node + Hono<br/>IAM role: logs, own backend, Nova, Polly only<br/>Secrets: SYNC_TOKEN, RATE_LIMIT_SALT"]
@@ -89,15 +89,14 @@ flowchart TB
     BED["Amazon Bedrock<br/>Nova 2 Lite"]
     POL["Amazon Polly<br/>voice Kajal"]
     CDSCO["CDSCO public data<br/>NSQ and spurious alerts · banned FDCs"]
-    MONTHLY["Each month, from India<br/>scripts/push-alerts.ts"]
+    ACT["GitHub Action, weekly<br/>POST /api/admin/sync"]
 
-    CDSCO -->|public JSON| S3
-    S3 -->|POST /api/admin/import| AMP
+    S3 -->|POST /api/admin/sync| AMP
     PHONE -->|HTTPS| WAF
     API -->|label photo| BED
     API -->|verdict sentence| POL
-    CDSCO -->|public JSON| MONTHLY
-    MONTHLY -->|POST /api/admin/import| WAF
+    API -->|pulls new alerts| CDSCO
+    ACT --> WAF
 ```
 
 - **Data stays server-side.** Every table has row level security on and no grants, so the browser-facing Data API serves nothing. Only the server reads the database.
@@ -128,19 +127,19 @@ Tests: `npm test`.
 Nothing in this repository names an AWS account. The setup script reads yours from your credentials.
 
 ```bash
-AWS_PROFILE=<your-profile> AWS_REGION=us-east-1 ./scripts/setup-aws.sh   # roles, app, variables
+AWS_PROFILE=<your-profile> AWS_REGION=ap-south-1 ./scripts/setup-aws.sh   # roles, app, variables
 printf %s "$SYNC_TOKEN" | aws amplifygen3 var set SYNC_TOKEN --secret -e preview
 aws amplifygen3 deploy                                                     # prints your URL
 SYNC_TOKEN=... ./scripts/backfill.sh https://<your-url>
 ```
 
-**Keeping the data fresh.** CDSCO's servers refuse connections from outside India, so a deployment in `us-east-1` can't pull the list itself, and neither can GitHub's hosted runners. Push each new month from a machine on an Indian network:
+**Host it in India.** CDSCO's servers refuse connections from outside India: a deployment in `us-east-1` times out before it connects. In `ap-south-1` (Mumbai) the app pulls the list itself. Nova 2 Lite runs there through the `global.` inference profile; Polly's Kajal voice is in-region.
+
+**Keeping the data fresh.** For weekly refreshes, add repository secrets `DAWA_CHECK_URL` and `SYNC_TOKEN`, and the variable `SYNC_ENABLED=true`. The [workflow](.github/workflows/monthly-sync.yml) only knocks; the app does the fetching from Mumbai. Hosting outside India? Fetch from an Indian network and push instead:
 
 ```bash
 SYNC_TOKEN=... npx tsx scripts/push-alerts.ts https://<your-url> 2026-11 2026-12
 ```
-
-The server still owns all parsing and matching; the script only carries CDSCO's public JSON across. If you host in a region inside India, or run the [weekly workflow](.github/workflows/monthly-sync.yml) on a self-hosted runner in India, `POST /api/admin/sync` lets the app pull directly.
 
 **Cost.** Hosting and the database run on the Amplify Gen 3 free plan. Each label read is one Nova 2 Lite call with a ~1600px image; each spoken result is one Polly neural request (~150 characters, cached). The daily caps in `server/limits.ts` bound the worst case; change them with `LIMIT_*` variables.
 

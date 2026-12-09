@@ -3,8 +3,8 @@ import { z } from 'zod'
 
 // Amazon Nova reads the label. It only transcribes: it never decides whether a
 // medicine is safe. The user checks what it read before anything is matched.
-const region = process.env.BEDROCK_REGION ?? process.env.AWS_REGION ?? 'us-east-1'
-const modelId = process.env.BEDROCK_MODEL_ID ?? process.env.AI_MODEL_ID ?? 'us.amazon.nova-2-lite-v1:0'
+const region = process.env.BEDROCK_REGION ?? process.env.AWS_REGION ?? 'ap-south-1'
+const modelId = process.env.BEDROCK_MODEL_ID ?? process.env.AI_MODEL_ID ?? 'global.amazon.nova-2-lite-v1:0'
 const client = new BedrockRuntimeClient({ region })
 
 export const Label = z.object({

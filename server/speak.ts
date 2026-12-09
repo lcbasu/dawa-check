@@ -2,7 +2,7 @@ import { PollyClient, SynthesizeSpeechCommand } from '@aws-sdk/client-polly'
 import type { Lang } from '../shared/langs.js'
 
 // Amazon Polly reads the verdict aloud. Kajal speaks both Hindi and Indian English.
-const client = new PollyClient({ region: process.env.AWS_REGION ?? 'us-east-1' })
+const client = new PollyClient({ region: process.env.AWS_REGION ?? 'ap-south-1' })
 const cache = new Map<string, Uint8Array>()
 
 export async function speak(text: string, lang: Lang): Promise<Uint8Array> {

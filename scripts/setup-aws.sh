@@ -2,7 +2,7 @@
 # Create Dawa Check in YOUR AWS account with least-privilege roles.
 # Nothing account-specific is stored in this repository: the account comes from your credentials at run time.
 #
-#   AWS_PROFILE=<your-profile> AWS_REGION=us-east-1 ./scripts/setup-aws.sh
+#   AWS_PROFILE=<your-profile> AWS_REGION=ap-south-1 ./scripts/setup-aws.sh
 #
 # It creates, per environment (preview, production), one IAM role that can only:
 #   write this app's logs, reach this app's backend, call Amazon Nova 2 Lite, and call Amazon Polly.
@@ -10,8 +10,8 @@
 set -euo pipefail
 
 APP="${APP:-dawa-check}"
-REGION="${AWS_REGION:?set AWS_REGION, e.g. us-east-1}"
-MODEL="${BEDROCK_MODEL_ID:-us.amazon.nova-2-lite-v1:0}"
+REGION="${AWS_REGION:?set AWS_REGION, e.g. ap-south-1 (Mumbai): CDSCO only answers connections from India}"
+MODEL="${BEDROCK_MODEL_ID:-global.amazon.nova-2-lite-v1:0}"
 AWS="${AWS_CLI:-aws}"
 ACCOUNT="$($AWS sts get-caller-identity --query Account --output text)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
@@ -19,7 +19,7 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 echo "Account ${ACCOUNT:0:4}…, region $REGION, app $APP"
 
 for ENV in preview production; do
-  ROLE="$APP-$ENV-amplify"
+  ROLE="$APP-$ENV-$REGION-amplify"   # IAM is global; the region keeps deployments in different regions apart
   ENV_ARN="arn:aws:amplifygen3:$REGION:$ACCOUNT:app/$APP/environment/$ENV"
   cat > "$TMP/trust.json" <<JSON
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"amplifygen3.amazonaws.com"},"Action":"sts:AssumeRole",
@@ -60,7 +60,7 @@ if ! $AWS amplifygen3 app get --app "$APP" >/dev/null 2>&1; then
 fi
 for ENV in preview production; do
   $AWS amplifygen3 env edit --env "$ENV" --role-permissions-mode full \
-    --role-arn "arn:aws:iam::$ACCOUNT:role/$APP-$ENV-amplify" >/dev/null
+    --role-arn "arn:aws:iam::$ACCOUNT:role/$APP-$ENV-$REGION-amplify" >/dev/null
   $AWS amplifygen3 var set BEDROCK_MODEL_ID "$MODEL" -e "$ENV" >/dev/null
   # Secrets are random, generated here, and never printed or written to disk.
   openssl rand -hex 32 | tr -d '\n' | $AWS amplifygen3 var set RATE_LIMIT_SALT --secret -e "$ENV" >/dev/null
