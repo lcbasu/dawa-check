@@ -1,5 +1,5 @@
 {
-  "name": "batch-check",
+  "name": "dawa-check",
   "env": {
     "production": {},
     "preview": {}

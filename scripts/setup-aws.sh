@@ -9,7 +9,7 @@
 # The app runs in Amplify Gen 3 "full" role-permissions mode on that role, because Polly has no typed integration.
 set -euo pipefail
 
-APP="${APP:-batch-check}"
+APP="${APP:-dawa-check}"
 REGION="${AWS_REGION:?set AWS_REGION, e.g. us-east-1}"
 MODEL="${BEDROCK_MODEL_ID:-us.amazon.nova-2-lite-v1:0}"
 AWS="${AWS_CLI:-aws}"
