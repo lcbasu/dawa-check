@@ -19,7 +19,21 @@ type Tone = 'bad' | 'warn' | 'good'
 const SOURCE_NSQ = 'https://cdsco.gov.in/opencms/opencms/en/Notifications/nsq-drugs/'
 const SOURCE_FDC = 'https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/'
 const HERO_PHOTO = 'https://images.unsplash.com/photo-1762328494465-274a63177884?w=1400&q=80&auto=format&fit=crop'
-const EXAMPLES = ['AT2601081A', 'HT25293', 'BDS25003']
+// Real batches from CDSCO's lists, chosen to cover everyday medicines and fakes,
+// then two made-up codes that show the other two answers.
+const EXAMPLES: { b: string; name: string; fake?: boolean }[] = [
+  { b: 'PCTJ26008', name: 'Paracetamol' },
+  { b: '2508000965', name: 'Azithromycin' },
+  { b: '26RT0069C', name: 'Levocetirizine' },
+  { b: 'HT25293', name: 'Pantoprazole' },
+  { b: 'AT2601081A', name: 'Nitroglycerin' },
+  { b: 'TC2439', name: 'Cefixime', fake: true },
+  { b: 'BDS25003', name: 'Probiotic', fake: true },
+]
+const OTHER_ANSWERS: { b: string; note: 'exLook' | 'exClear' }[] = [
+  { b: 'PCTJ2600B', note: 'exLook' },
+  { b: 'KT24117B', note: 'exClear' },
+]
 
 const locale = (lang: Lang) => (lang === 'hi' ? 'hi-IN' : 'en-IN')
 const num = (n: number, lang: Lang) => n.toLocaleString(locale(lang))
@@ -262,12 +276,26 @@ function Hero({ t, onCheck, onScan }: { t: Dict; onCheck: (batch: string) => Pro
             </button>
             <button type="submit" className="go" disabled={busy || !batch.trim()}>{busy ? t.checking : t.check}</button>
           </form>
-          <p className="try">
-            {t.tryReal}:
-            {EXAMPLES.map((b) => (
-              <button key={b} onClick={() => { setBatch(b); go(b) }}>{b}</button>
-            ))}
-          </p>
+          <div className="try">
+            <p>{t.tryReal}</p>
+            <div className="ex">
+              {EXAMPLES.map((e) => (
+                <button key={e.b} onClick={() => { setBatch(e.b); go(e.b) }}>
+                  <b>{e.b}</b>
+                  <small><i lang="en">{e.name}</i>{e.fake && <> · <span>{t.exFake}</span></>}</small>
+                </button>
+              ))}
+            </div>
+            <p>{t.tryOther}</p>
+            <div className="ex">
+              {OTHER_ANSWERS.map((e) => (
+                <button key={e.b} onClick={() => { setBatch(e.b); go(e.b) }}>
+                  <b>{e.b}</b>
+                  <small>{t[e.note]}</small>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="hero-art" aria-hidden="true">

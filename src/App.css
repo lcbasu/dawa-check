@@ -80,9 +80,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spac
 .go { height: 56px; padding: 0 26px; border: 0; border-radius: 14px; background: var(--saffron); color: var(--silk-deep); font-weight: 700; font-size: 17px; cursor: pointer; transition: background-color 0.15s ease; }
 .go:hover { background: var(--saffron-2); }
 .go:disabled { opacity: 0.5; cursor: default; }
-.try { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 16px 0 0 4px; font-size: 14px; color: var(--on-silk-2); }
-.try button { border: 0; background: none; padding: 6px; font: 500 14px var(--mono); color: var(--on-silk); text-decoration: underline; text-decoration-color: rgb(255 243 226 / 0.35); text-underline-offset: 4px; cursor: pointer; }
-.try button:hover { text-decoration-color: var(--saffron); }
+.try { margin: 18px 0 0 4px; }
+.try p { margin: 0 0 8px; font-size: 13.5px; color: var(--on-silk-2); }
+.try p + .ex + p { margin-top: 14px; }
+.try .ex { display: flex; flex-wrap: wrap; gap: 8px; }
+.try .ex button { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px 7px; border: 1px solid rgb(255 243 226 / 0.16); border-radius: 12px; background: rgb(255 243 226 / 0.05); color: var(--on-silk); cursor: pointer; text-align: left; transition: background .15s, border-color .15s, transform .15s; }
+.try .ex b { font: 500 14px var(--mono); letter-spacing: 0.02em; }
+.try .ex small { font-size: 11.5px; color: var(--on-silk-2); }
+.try .ex small i { font-style: normal; }
+.try .ex small span { color: var(--saffron-2); }
+.try .ex button:hover { background: rgb(255 243 226 / 0.1); border-color: rgb(255 185 84 / 0.55); transform: translateY(-1px); }
+.try .ex button:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
 
 /* The phone, scanning, with the sun behind */
 .hero-art { position: relative; justify-self: center; }
