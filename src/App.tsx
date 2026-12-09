@@ -28,6 +28,10 @@ const fmtMonth = (m: string | undefined, lang: Lang) => {
   const [y, mo] = m.split('-').map(Number)
   return new Date(Date.UTC(y, mo - 1, 1)).toLocaleString(locale(lang), { month: 'short', year: 'numeric', timeZone: 'UTC' })
 }
+const fmtMonthLong = (m: string, lang: Lang) => {
+  const [y, mo] = m.split('-').map(Number)
+  return new Date(Date.UTC(y, mo - 1, 1)).toLocaleString(locale(lang), { month: 'long', year: 'numeric', timeZone: 'UTC' })
+}
 const fmtDay = (d: string, lang: Lang) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString(locale(lang), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const company = (s: string) => s.split(/,|\(|;/)[0].trim()
@@ -153,14 +157,7 @@ export default function App() {
           {recent.length > 0 && <List t={t} lang={lang} rows={recent} />}
           <Verdicts t={t} />
           <How t={t} />
-          <section className="sources" id="sources">
-            <div className="wrap narrow">
-              <h2>{t.sourcesTitle}</h2>
-              <p><a href={SOURCE_NSQ} target="_blank" rel="noreferrer">{t.sources1}</a></p>
-              <p><a href={SOURCE_FDC} target="_blank" rel="noreferrer">{t.sources2}</a></p>
-              <p>{t.privacy}</p>
-            </div>
-          </section>
+          <Credits t={t} />
         </main>
       )}
 
@@ -198,12 +195,10 @@ export default function App() {
 
       <footer className="foot">
         <div className="wrap foot-in">
-          <span className="brand small"><Sun size={18} /> {t.title}</span>
-          <p>{t.notAdvice} {t.footer}</p>
-          <p>
-            <a href="https://github.com/lcbasu/dawa-check" target="_blank" rel="noreferrer">GitHub</a>
-            {onHome && <> · {t.photoCredit}</>}
-          </p>
+          <Flourish />
+          <p className="foot-brand"><span lang="hi">पहले जाँचो, फिर खाओ।</span> <em lang="en">{t.tagline}</em></p>
+          <p>{t.notAdvice}</p>
+          <p>{t.footer}</p>
         </div>
       </footer>
     </div>
@@ -335,60 +330,91 @@ function Ticker({ t, lang, stats }: { t: Dict; lang: Lang; stats: Stats }) {
   )
 }
 
+/** A thin rule with the saffron sun in the middle, the poster's printer's ornament. */
+function Flourish({ light = false }: { light?: boolean }) {
+  return (
+    <div className={`flourish${light ? ' light' : ''}`} aria-hidden="true">
+      <i />
+      <Sun size={18} />
+      <i />
+    </div>
+  )
+}
+
+function SectionHead({ kicker, title, light = false }: { kicker: string; title: string; light?: boolean }) {
+  return (
+    <header className={`shead${light ? ' light' : ''}`}>
+      <p className="eyebrow">{kicker}</p>
+      <h2>{title}</h2>
+      <Flourish light={light} />
+    </header>
+  )
+}
+
 function Proof({ t, lang, stats }: { t: Dict; lang: Lang; stats: Stats }) {
   const years = stats.by_year
   const last = years[years.length - 1]
   const first = years[0]
   const max = Math.max(...years.map((y) => y.n))
+  const times = Math.floor(last.n / first.n)
   return (
     <section className="proof">
-      <div className="wrap proof-in">
-        <div className="proof-copy">
-          <p className="kicker">{t.proofKicker}</p>
-          <p className="big">{num(last.n, lang)}</p>
-          <p className="proof-line">{fill(t.proofLine, { y: last.year, y0: first.year, n0: num(first.n, lang) })}</p>
-          <p className="src">{fill(t.proofSource, { from: fmtMonth(stats.first_month, lang), to: fmtMonth(stats.last_month, lang) })}</p>
+      <div className="wrap">
+        <SectionHead kicker={t.proofKicker} title={t.proofTitle} />
+        <div className="proof-in">
+          <div className="proof-copy">
+            <p className="big">{num(last.n, lang)}</p>
+            <p className="proof-line">{fill(t.proofLine, { y: last.year, y0: first.year, n0: num(first.n, lang) })}</p>
+            {times >= 2 && <p className="times">{fill(t.proofTimes, { x: times, y0: first.year })}</p>}
+            <p className="proof-note">{t.proofNote}</p>
+            <p className="src">{fill(t.proofSource, { from: fmtMonth(stats.first_month, lang), to: fmtMonth(stats.last_month, lang) })}</p>
+          </div>
+          <figure className="chart">
+            <ol className="bars" aria-label={t.proofKicker}>
+              {years.map((y) => (
+                <li key={y.year} className={y === last ? 'now' : ''}>
+                  <span className="n">{num(y.n, lang)}</span>
+                  <span className="bar" style={{ height: `${Math.max(3, (y.n / max) * 100)}%` }} />
+                  <span className="y">{y.year}</span>
+                </li>
+              ))}
+            </ol>
+          </figure>
         </div>
-        <ol className="bars" aria-label={t.proofKicker}>
-          {years.map((y) => (
-            <li key={y.year} className={y === last ? 'now' : ''}>
-              <span className="n">{num(y.n, lang)}</span>
-              <span className="bar" style={{ height: `${Math.max(3, (y.n / max) * 100)}%` }} />
-              <span className="y">{y.year}</span>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   )
 }
 
 function List({ t, lang, rows }: { t: Dict; lang: Lang; rows: Hit[] }) {
+  const month = rows[0]?.report_month ? fmtMonthLong(rows[0].report_month, lang) : ''
   return (
     <section className="list" id="list">
       <div className="wrap">
-        <div className="list-head">
-          <h2>{t.listTitle}</h2>
-          <p>{t.listLede}</p>
-        </div>
-        <div className="ledger" role="table">
-          <div className="row head" role="row">
-            <span role="columnheader">{t.colMedicine}</span>
-            <span role="columnheader">{t.colMaker}</span>
-            <span role="columnheader">{t.colBatch}</span>
-            <span role="columnheader">{t.colWhy}</span>
-          </div>
-          {rows.slice(0, 7).map((r) => (
-            <div className="row" role="row" key={`${r.batch_no}-${r.product_name}`}>
-              <span role="cell" className="med">
-                <strong>{r.brand_name || r.product_name.split(/ tablets| capsules| injection| syrup| gel| suspension/i)[0]}</strong>
-                <small>{r.brand_name ? r.product_name : fmtMonth(r.report_month, lang)}</small>
-              </span>
-              <span role="cell" className="maker">{company(r.manufacturer)}</span>
-              <span role="cell" className="code">{r.batch_no}</span>
-              <span role="cell" className="why"><i className={r.kind === 'spurious' ? 'dot bad' : 'dot warn'} />{failedOn(r.reason)}</span>
+        <SectionHead kicker={fill(t.listKicker, { m: month })} title={t.listTitle} />
+        <p className="intro">{t.listLede}</p>
+        <div className="register">
+          <div className="reg-in" role="table">
+            <div className="row head" role="row">
+              <span role="columnheader" className="no">No.</span>
+              <span role="columnheader">{t.colMedicine}</span>
+              <span role="columnheader">{t.colMaker}</span>
+              <span role="columnheader">{t.colBatch}</span>
+              <span role="columnheader">{t.colWhy}</span>
             </div>
-          ))}
+            {rows.slice(0, 7).map((r, i) => (
+              <div className="row" role="row" key={`${r.batch_no}-${r.product_name}`}>
+                <span role="cell" className="no">{i + 1}</span>
+                <span role="cell" className="med">
+                  <strong>{r.brand_name || r.product_name.split(/ tablets| capsules| injection| syrup| gel| suspension/i)[0]}</strong>
+                  <small>{r.brand_name ? r.product_name : fmtMonth(r.report_month, lang)}</small>
+                </span>
+                <span role="cell" className="maker">{company(r.manufacturer)}</span>
+                <span role="cell"><span className="stamp code">{r.batch_no}</span></span>
+                <span role="cell" className="why"><i className={r.kind === 'spurious' ? 'dot bad' : 'dot warn'} />{failedOn(r.reason)}</span>
+              </div>
+            ))}
+          </div>
         </div>
         <a className="more" href={SOURCE_NSQ} target="_blank" rel="noreferrer">{t.viewSource} ↗</a>
       </div>
@@ -397,21 +423,27 @@ function List({ t, lang, rows }: { t: Dict; lang: Lang; rows: Hit[] }) {
 }
 
 function Verdicts({ t }: { t: Dict }) {
-  const items: [Tone, string, string][] = [
-    ['bad', t.v1, t.v1d],
-    ['warn', t.v2, t.v2d],
-    ['good', t.v3, t.v3d],
+  const items: [Tone, string, string, string][] = [
+    ['bad', t.v1, t.v1alt, t.v1d],
+    ['warn', t.v2, t.v2alt, t.v2d],
+    ['good', t.v3, t.v3alt, t.v3d],
   ]
   return (
     <section className="verdicts">
       <div className="wrap">
-        <h2>{t.verdictsTitle}</h2>
-        <div className="three">
-          {items.map(([tone, name, d]) => (
-            <article key={tone}>
-              <Mark tone={tone} size={44} />
-              <h3>{name}</h3>
-              <p>{d}</p>
+        <SectionHead kicker={t.verdictsKicker} title={t.verdictsTitle} />
+        <div className="tickets">
+          {items.map(([tone, name, alt, d], i) => (
+            <article key={tone} className={`ticket ${tone}`}>
+              <div className="stub">
+                <span className="adm">{String(i + 1).padStart(2, '0')}</span>
+                <Mark tone={tone} size={40} />
+              </div>
+              <div className="body">
+                <p className="alt">{alt}</p>
+                <h3>{name}</h3>
+                <p>{d}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -421,25 +453,94 @@ function Verdicts({ t }: { t: Dict }) {
 }
 
 function How({ t }: { t: Dict }) {
-  const steps = [
-    [t.how1, t.how1d],
-    [t.how2, t.how2d],
-    [t.how3, t.how3d],
-    [t.how4, t.how4d],
+  const steps: [string, string, React.ReactElement][] = [
+    [t.how1, t.how1d, <ArtRead key="1" />],
+    [t.how2, t.how2d, <ArtConfirm key="2" />],
+    [t.how3, t.how3d, <ArtRegister key="3" />],
+    [t.how4, t.how4d, <ArtVoice key="4" />],
   ]
   return (
     <section className="how" id="how">
-      <div className="wrap how-in">
-        <h2>{t.howTitle}</h2>
-        <ol>
-          {steps.map(([h, d], i) => (
+      <div className="wrap">
+        <SectionHead kicker={t.howKicker} title={t.howTitle} light />
+        <ol className="film">
+          {steps.map(([h, d, art], i) => (
             <li key={i}>
-              <span className="i">{String(i + 1).padStart(2, '0')}</span>
+              <div className="frame-art">{art}<span className="fno">{i + 1}</span></div>
               <h3>{h}</h3>
               <p>{d}</p>
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  )
+}
+
+/* Line drawings for the four frames: one saffron stroke, nothing else. */
+const art = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+function ArtRead() {
+  return (
+    <svg viewBox="0 0 120 90" aria-hidden="true">
+      <rect x="38" y="8" width="44" height="74" rx="8" {...art} />
+      <rect x="46" y="22" width="28" height="40" rx="3" {...art} strokeDasharray="3 3" />
+      {[30, 40, 50].map((y) => <circle key={y} cx="60" cy={y} r="4" {...art} />)}
+      <path d="M42 42h36" {...art} className="scanline" />
+    </svg>
+  )
+}
+function ArtConfirm() {
+  return (
+    <svg viewBox="0 0 120 90" aria-hidden="true">
+      <rect x="22" y="22" width="76" height="22" rx="5" {...art} />
+      <text x="30" y="38" className="artcode">AT2601081A</text>
+      <rect x="22" y="54" width="76" height="14" rx="4" {...art} opacity=".5" />
+      <path d="M88 70l10-10 5 5-10 10h-5z" {...art} />
+    </svg>
+  )
+}
+function ArtRegister() {
+  return (
+    <svg viewBox="0 0 120 90" aria-hidden="true">
+      <path d="M18 18h38c4 0 4 4 4 4v56s0-4-4-4H18zM102 18H64c-4 0-4 4-4 4v56s0-4 4-4h38z" {...art} />
+      {[30, 38, 46, 54].map((y) => <path key={y} d={`M26 ${y}h24M70 ${y}h24`} {...art} opacity=".55" />)}
+      <circle cx="84" cy="58" r="10" {...art} />
+      <path d="M91 65l9 9" {...art} />
+    </svg>
+  )
+}
+function ArtVoice() {
+  return (
+    <svg viewBox="0 0 120 90" aria-hidden="true">
+      <path d="M30 38h12l16-13v40L42 52H30z" {...art} />
+      <path d="M68 34a14 14 0 0 1 0 22M76 26a26 26 0 0 1 0 38M84 18a38 38 0 0 1 0 54" {...art} className="waves" />
+    </svg>
+  )
+}
+
+function Credits({ t }: { t: Dict }) {
+  const rows: [string, string, string?][] = [
+    [t.cList, t.cListV, SOURCE_NSQ],
+    [t.cBans, t.cBansV, SOURCE_FDC],
+    [t.cRead, t.cReadV],
+    [t.cVoice, t.cVoiceV],
+    [t.cBuilt, t.cBuiltV],
+    [t.cPhoto, t.cPhotoV],
+    [t.cCode, t.cCodeV, 'https://github.com/lcbasu/dawa-check'],
+  ]
+  return (
+    <section className="credits" id="sources">
+      <div className="wrap narrow">
+        <SectionHead kicker={t.creditsKicker} title={t.sourcesTitle} />
+        <dl>
+          {rows.map(([k, v, href]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{href ? <a href={href} target="_blank" rel="noreferrer">{v}</a> : v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="privacy">{t.privacy}</p>
       </div>
     </section>
   )
@@ -476,6 +577,7 @@ function Confirm({ t, photo, label, onRetake, onSubmit }: { t: Dict; photo?: str
       <h1>{t.confirmTitle}</h1>
       <p className="sub">{t.confirmHint}</p>
       <form
+        className="paper"
         onSubmit={async (e) => {
           e.preventDefault()
           if (!form.batch.trim()) return
@@ -512,16 +614,23 @@ function Result({ t, lang, form, result, onAgain }: { t: Dict; lang: Lang; form:
 
   return (
     <section className={`result ${tone}`} aria-live="polite">
-      <Mark tone={tone} size={64} />
-      <p className="batch-echo code">{form.batch}</p>
-      <h1>{t[v]}</h1>
-      <p className="sub">{t[`${v}Sub` as keyof Dict]}</p>
-      {general.length > 0 && (
-        <div className="also">
-          <h1>{t.banned}</h1>
-          <p className="sub">{t.bannedSub}</p>
+      <div className={`verdict-card ${tone}`}>
+        <div className="vc-top">
+          <Mark tone={tone} size={58} />
+          <p className="batch-echo"><span>{t.yourBatch}</span> <span className="stamp code">{form.batch}</span></p>
         </div>
-      )}
+        <h1>{t[v]}</h1>
+        <p className="sub">{t[`${v}Sub` as keyof Dict]}</p>
+        {general.length > 0 && (
+          <div className="also">
+            <Mark tone="bad" size={30} />
+            <div>
+              <h2>{t.banned}</h2>
+              <p className="sub">{t.bannedSub}</p>
+            </div>
+          </div>
+        )}
+      </div>
 
       <Listen
         t={t}
