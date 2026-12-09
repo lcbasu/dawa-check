@@ -152,7 +152,7 @@ aws amplifygen3 deploy                                                     # pri
 SYNC_TOKEN=... ./scripts/backfill.sh https://<your-url>
 ```
 
-For weekly refreshes, add repository secrets `BATCH_CHECK_URL` and `SYNC_TOKEN`, and the variable `SYNC_ENABLED=true`.
+For weekly refreshes, add repository secrets `DAWA_CHECK_URL` and `SYNC_TOKEN`, and the variable `SYNC_ENABLED=true`.
 
 **Cost.** Hosting and the database run on the Amplify Gen 3 free plan. Each label read is one Nova 2 Lite call with a ~1600px image; each spoken result is one Polly neural request (~150 characters, cached). The daily caps in `server/limits.ts` bound the worst case; change them with `LIMIT_*` variables.
 
