@@ -28,16 +28,94 @@ Verdicts: **failed** (batch and maker match), **check the maker** (batch matches
 
 ## Architecture
 
+### One check, end to end
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as You, on a phone
+    participant W as Web app<br/>React + Vite
+    participant A as API on Amplify Gen 3 compute<br/>Node + Hono
+    participant N as Amazon Nova 2 Lite<br/>Bedrock Converse
+    participant DB as Postgres<br/>Amplify Gen 3 backend
+    participant P as Amazon Polly<br/>voice Kajal
+
+    U->>W: Photograph the back of the strip
+    W->>W: Shrink the photo on the phone
+    W->>A: POST /api/read-label
+    A->>A: Daily cap check, salted IP hash
+    A->>N: Image in, ask for JSON
+    N-->>A: Batch, maker, product, ingredients
+    A-->>W: The reading. The photo is not stored.
+    U->>W: Check the reading, fix any character
+    W->>A: POST /api/check
+    A->>DB: Exact batch, look-alike batch, maker similarity (pg_trgm), banned combinations
+    DB-->>A: Matching alerts
+    A-->>W: Verdict: failed, check the maker, look-alike or not on the list
+    U->>W: Tap Listen
+    W->>A: POST /api/speak with verdict and language
+    A->>A: Fill a fixed sentence template, Hindi or English
+    A->>P: SynthesizeSpeech, neural
+    P-->>A: MP3
+    A-->>W: Audio, cached
+    W-->>U: The answer, read aloud
 ```
-Browser (React + Vite)
-   │  /api/*
-   ▼
-Amplify Gen 3 compute (Node, Hono) ──► Amazon Nova 2 Lite (Bedrock Converse, image in, JSON out)
-   │                               ──► Amazon Polly (neural, hi-IN / en-IN)
-   ▼
-Amplify Gen 3 backend (Postgres)       alerts · banned_fdc · sync_runs · usage_counters
-   ▲
-GitHub Action (weekly) ──► POST /api/admin/sync ──► cdscoonline.gov.in public JSON
+
+No AI decides the verdict. Nova only copies text off the label. The match is plain code and SQL.
+
+### Infrastructure, from an empty AWS account
+
+```mermaid
+flowchart LR
+    subgraph DEV["Your machine"]
+        direction TB
+        S1["1. scripts/setup-aws.sh<br/>reads the account from your credentials"]
+        S2["2. aws amplifygen3 deploy<br/>migrations + build"]
+        S3["3. scripts/backfill.sh<br/>loads alerts since 2019"]
+    end
+
+    subgraph GH["GitHub, public repo"]
+        direction TB
+        REPO["Source, no account IDs<br/>no secrets"]
+        ACT["Weekly Action<br/>secrets: URL + SYNC_TOKEN"]
+    end
+
+    subgraph AWS["Your AWS account, one region"]
+        direction TB
+        IAM["IAM role per environment<br/>logs, own backend, Nova, Polly only"]
+        subgraph AMP["AWS Amplify Gen 3 app: dawa-check"]
+            direction TB
+            WAF["Managed firewall + HTTPS"]
+            WEB["Static site<br/>dist/"]
+            API["Server compute<br/>build/server.mjs on /api"]
+            PG[("Postgres backend<br/>alerts, banned_fdc,<br/>sync_runs, usage_counters<br/>RLS on, no client grants")]
+            VARS["Variables and secrets<br/>SYNC_TOKEN, RATE_LIMIT_SALT,<br/>BEDROCK_MODEL_ID"]
+        end
+        BED["Amazon Bedrock<br/>Nova 2 Lite"]
+        POL["Amazon Polly"]
+        LOG["CloudWatch Logs"]
+    end
+
+    CDSCO["CDSCO public data<br/>monthly NSQ and spurious alerts,<br/>banned FDC notifications"]
+    PHONE(["People, on any phone"])
+
+    S1 -->|creates| IAM
+    S1 -->|creates app, sets| VARS
+    S2 -->|deploys| AMP
+    S3 -->|POST /api/admin/sync| API
+    REPO --> S2
+    ACT -->|"weekly, Bearer token"| API
+
+    PHONE -->|HTTPS| WAF
+    WAF --> WEB
+    WAF --> API
+    API -->|reads and writes| PG
+    API -->|reads| VARS
+    API -->|label photo| BED
+    API -->|verdict sentence| POL
+    API -->|logs| LOG
+    API -->|fetch new alerts| CDSCO
+    IAM -. assumed by .-> API
 ```
 
 - **Data stays server-side.** Every table has row level security on and no grants, so the browser-facing Data API serves nothing. Only the server reads the database.
