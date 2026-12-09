@@ -61,7 +61,7 @@ describe('CDSCO rows', () => {
 
 describe('speech', () => {
   it('spells the batch and never reads raw markup', () => {
-    const t = speechText({ lang: 'en-IN', verdict: 'flagged', banned: false, product: 'Syrup <b>', batch: 'AB-12', month: '2026-10' })
+    const t = speechText({ lang: 'en', verdict: 'flagged', banned: false, product: 'Syrup <b>', batch: 'AB-12', month: '2026-10' })
     expect(t).toContain('A B 1 2')
     expect(t).not.toContain('<')
   })

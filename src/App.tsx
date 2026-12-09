@@ -718,15 +718,16 @@ function Listen({ t, lang, payload }: { t: Dict; lang: Lang; payload: Record<str
       setLoading(false)
     }
   }
-  const mine = lang === 'hi' ? 'hi-IN' : 'en-IN'
+  const mine = lang
+  const other: Lang = lang === 'hi' ? 'en' : 'hi'
   const on = (c: string) => playing === c
   return (
     <div className="listen">
       <button className="primary" onClick={() => play(mine)} aria-pressed={on(mine)}>
         {on(mine) && loading ? <span className="spin" /> : <Wave />} {on(mine) && !loading ? t.stop : t.listen}
       </button>
-      <button className="pill-btn" onClick={() => play(t.otherCode)} lang={t.otherCode.slice(0, 2)} aria-pressed={on(t.otherCode)}>
-        {on(t.otherCode) ? t.stop : t.listenOther}
+      <button className="pill-btn" onClick={() => play(other)} lang={other} aria-pressed={on(other)}>
+        {on(other) ? t.stop : other === 'hi' ? t.listenHindi : t.listenEnglish}
       </button>
       {msg && <p className="note">{msg}</p>}
     </div>

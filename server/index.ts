@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { checkBatch, checkCombination, recent, stats } from './match.js'
 import { readLabel } from './label.js'
 import { speak } from './speak.js'
+import { LANG_CODES } from '../shared/langs.js'
 import { allow } from './limits.js'
 import { sync } from './cdsco.js'
 import { loadBannedFdc } from './fdc.js'
@@ -88,7 +89,7 @@ app.post('/read-label', bodyLimit({ maxSize: 4 * 1024 * 1024 }), async (c) => {
 })
 
 const SpeakBody = z.object({
-  lang: z.enum(['hi-IN', 'en-IN']),
+  lang: z.enum(LANG_CODES),
   verdict: z.enum(['flagged', 'listed', 'check_maker', 'lookalike', 'clear']),
   banned: z.boolean().default(false),
   product: z.string().max(120).optional(),

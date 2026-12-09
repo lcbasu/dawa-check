@@ -12,5 +12,5 @@
     "noEmit": true,
     "noUnusedLocals": true
   },
-  "include": ["server", "data/*.json"]
+  "include": ["server", "shared", "data/*.json"]
 }
