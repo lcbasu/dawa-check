@@ -66,7 +66,7 @@ No AI decides the verdict. Nova only copies text off the label. The match is pla
 ### Infrastructure, from an empty AWS account
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph DEV["Your machine"]
         direction TB
         S1["1. scripts/setup-aws.sh<br/>reads the account from your credentials"]
