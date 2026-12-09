@@ -11,7 +11,7 @@ const LIMITS = {
 
 export type Action = keyof typeof LIMITS
 
-const salt = process.env.RATE_LIMIT_SALT ?? 'batch-check'
+const salt = process.env.RATE_LIMIT_SALT ?? 'dawa-check'
 
 export function callerBucket(ip: string): string {
   const day = new Date().toISOString().slice(0, 10)

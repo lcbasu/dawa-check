@@ -30,3 +30,4 @@ dist-ssr
 /.amplify/
 .env*
 !.env.example
+/public/concepts/

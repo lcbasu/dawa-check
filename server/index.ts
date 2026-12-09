@@ -89,7 +89,7 @@ app.post('/read-label', bodyLimit({ maxSize: 4 * 1024 * 1024 }), async (c) => {
 
 const SpeakBody = z.object({
   lang: z.enum(['hi-IN', 'en-IN']),
-  verdict: z.enum(['flagged', 'check_maker', 'lookalike', 'clear']),
+  verdict: z.enum(['flagged', 'listed', 'check_maker', 'lookalike', 'clear']),
   banned: z.boolean().default(false),
   product: z.string().max(120).optional(),
   batch: z.string().max(40).optional(),

@@ -2,7 +2,7 @@
 
 export interface SpeechInput {
   lang: 'hi-IN' | 'en-IN'
-  verdict: 'flagged' | 'check_maker' | 'lookalike' | 'clear'
+  verdict: 'flagged' | 'listed' | 'check_maker' | 'lookalike' | 'clear'
   banned: boolean
   product?: string
   batch?: string
@@ -29,6 +29,8 @@ export function speechText(i: SpeechInput): string {
   if (i.lang === 'hi-IN') {
     if (i.verdict === 'flagged')
       parts.push(`सावधान। ${product} का बैच ${batch} सरकारी जाँच में फ़ेल हुआ है। यह ${month} की CDSCO सूची में है। इस दवा को न लें, और अपने केमिस्ट या डॉक्टर को दिखाएँ।`)
+    else if (i.verdict === 'listed')
+      parts.push(`बैच नंबर ${batch} सरकार की फ़ेल सूची में है। पैक पर कंपनी का नाम नीचे दी चेतावनी से मिलाएँ। अगर वही है, तो यह दवा न लें और केमिस्ट को दिखाएँ।`)
     else if (i.verdict === 'check_maker')
       parts.push(`इसी बैच नंबर ${batch} की एक दवा सरकारी जाँच में फ़ेल हुई है, पर कंपनी का नाम मेल नहीं खाता। पैक पर कंपनी का नाम ध्यान से मिलाएँ, और केमिस्ट से पूछें।`)
     else if (i.verdict === 'lookalike')
@@ -38,6 +40,8 @@ export function speechText(i: SpeechInput): string {
   } else {
     if (i.verdict === 'flagged')
       parts.push(`Warning. Batch ${batch} of ${product} failed a government quality test. It is on the CDSCO alert for ${month}. Do not take it, and show it to your chemist or doctor.`)
+    else if (i.verdict === 'listed')
+      parts.push(`Batch ${batch} is on the government's failed list. Check that the company on your pack matches the alert. If it does, do not take it, and show it to your chemist.`)
     else if (i.verdict === 'check_maker')
       parts.push(`A medicine with the same batch number, ${batch}, failed a government test, but the company name does not match. Compare the company name on your pack, and ask your chemist.`)
     else if (i.verdict === 'lookalike')

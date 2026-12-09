@@ -1,4 +1,4 @@
-export type Verdict = 'flagged' | 'check_maker' | 'lookalike' | 'clear'
+export type Verdict = 'flagged' | 'listed' | 'check_maker' | 'lookalike' | 'clear'
 
 export interface Hit {
   id: number
@@ -47,6 +47,7 @@ export interface Stats {
   last_month: string
   banned_combinations: number
   last_sync: string | null
+  by_year: { year: number; n: number }[]
 }
 
 export class ApiError extends Error {

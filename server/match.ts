@@ -10,7 +10,8 @@ export interface CheckInput {
 
 export type BatchVerdict =
   | 'flagged'          // same batch, same maker: this batch failed a government test
-  | 'check_maker'      // same batch number, but the maker on the alert differs or wasn't given
+  | 'listed'           // same batch number; no maker given to compare
+  | 'check_maker'      // same batch number, but the maker on the alert differs
   | 'lookalike'        // a batch that differs only in look-alike characters (0/O, 1/I, 8/B...)
   | 'clear'            // not on any alert we hold
 
@@ -57,7 +58,7 @@ export async function checkBatch(input: CheckInput) {
   const sameMaker = exact.filter((r) => r.maker_similarity !== null && r.maker_similarity >= SAME_MAKER)
   let verdict: BatchVerdict = 'clear'
   if (sameMaker.length) verdict = 'flagged'
-  else if (exact.length) verdict = 'check_maker'
+  else if (exact.length) verdict = mkey ? 'check_maker' : 'listed'
   else if (rows.length) verdict = 'lookalike'
 
   // Flagged rows first, then the rest.
@@ -107,7 +108,12 @@ export async function stats() {
        from public.alerts`,
   )
   const r = rows[0]
+  const years = await query<{ year: number; n: number }>(
+    `select extract(year from report_month)::int as year, count(*)::int as n
+       from public.alerts group by 1 order by 1`,
+  )
   return {
+    by_year: years.rows,
     alerts: Number(r.alerts),
     nsq: Number(r.nsq),
     spurious: Number(r.spurious),

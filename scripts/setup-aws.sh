@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create Batch Check in YOUR AWS account with least-privilege roles.
+# Create Dawa Check in YOUR AWS account with least-privilege roles.
 # Nothing account-specific is stored in this repository: the account comes from your credentials at run time.
 #
 #   AWS_PROFILE=<your-profile> AWS_REGION=us-east-1 ./scripts/setup-aws.sh

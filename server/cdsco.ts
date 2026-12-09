@@ -68,7 +68,7 @@ export async function fetchMonth(kind: Kind, year: number, month: number): Promi
   const ep = kind === 'nsq' ? 'filteredNsqDrugTable' : 'filteredSpuriousDrugTable'
   const url = `${BASE}/${ep}?month=${MONTHS[month - 1]}-${year}&source=All&tab=${kind}`
   const res = await fetch(url, {
-    headers: { 'user-agent': 'batch-check (open-source; github.com/lcbasu/batch-check)' },
+    headers: { 'user-agent': 'dawa-check (open-source; github.com/lcbasu/dawa-check)' },
     signal: AbortSignal.timeout(20_000),
   })
   if (!res.ok) throw new Error(`CDSCO ${kind} ${year}-${month}: HTTP ${res.status}`)

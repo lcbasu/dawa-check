@@ -12,14 +12,17 @@ type Step =
 interface Form {
   batch: string
   manufacturer: string
-  product: string
   salts: string
 }
+type Tone = 'bad' | 'warn' | 'good'
 
 const SOURCE_NSQ = 'https://cdsco.gov.in/opencms/opencms/en/Notifications/nsq-drugs/'
 const SOURCE_FDC = 'https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/'
+const HERO_PHOTO = 'https://images.unsplash.com/photo-1762328494465-274a63177884?w=1400&q=80&auto=format&fit=crop'
+const EXAMPLES = ['AT2601081A', 'HT25293', 'BDS25003']
 
 const locale = (lang: Lang) => (lang === 'hi' ? 'hi-IN' : 'en-IN')
+const num = (n: number, lang: Lang) => n.toLocaleString(locale(lang))
 const fmtMonth = (m: string | undefined, lang: Lang) => {
   if (!m) return ''
   const [y, mo] = m.split('-').map(Number)
@@ -28,6 +31,25 @@ const fmtMonth = (m: string | undefined, lang: Lang) => {
 const fmtDay = (d: string, lang: Lang) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString(locale(lang), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const company = (s: string) => s.split(/,|\(|;/)[0].trim()
+
+/** The test a batch failed, in two or three words, from CDSCO's long sentence. */
+function failedOn(reason: string | null): string {
+  if (!reason) return '—'
+  const r = reason.toLowerCase()
+  const tests: [RegExp, string][] = [
+    [/spurious|not manufactured|counterfeit/, 'Spurious'],
+    [/identification/, 'Wrong drug'],
+    [/assay|content/, 'Strength'],
+    [/dissolution/, 'Dissolution'],
+    [/disintegration/, 'Disintegration'],
+    [/steril/, 'Sterility'],
+    [/particulate/, 'Particles'],
+    [/description/, 'Appearance'],
+    [/uniformity/, 'Uniformity'],
+    [/ph\b/, 'pH'],
+  ]
+  return tests.find(([re]) => re.test(r))?.[1] ?? 'Other test'
+}
 
 const initialLang = (): Lang => {
   try {
@@ -48,7 +70,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = `${t.title} · ${t.headline}`
+    document.title = `${t.title} · ${t.tagline}`
     try { localStorage.setItem('lang', lang) } catch { /* ignore */ }
   }, [lang, t])
 
@@ -77,163 +99,358 @@ export default function App() {
     }
   }
 
+  async function check(form: Form) {
+    setError(null)
+    try {
+      const result = await api.check({
+        batch: form.batch.trim(),
+        manufacturer: form.manufacturer.trim() || undefined,
+        salts: form.salts.split(/\n|\+/).map((s) => s.trim()).filter(Boolean),
+      })
+      setStep({ name: 'result', form, result })
+    } catch (e) {
+      fail(e)
+    }
+  }
+
   const home = () => { setError(null); setStep({ name: 'home' }) }
   const scan = () => fileRef.current?.click()
+  const onHome = step.name === 'home'
 
   return (
-    <div className="page">
-      <header className="bar">
-        <button className="wordmark" onClick={home}>
-          <Seal /> {t.title}
-        </button>
-        <div className="langs" role="group" aria-label="Language">
-          <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">English</button>
-          <button aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} lang="hi">हिंदी</button>
+    <div className={`site ${onHome ? 'is-home' : 'is-app'}`}>
+      <header className="nav">
+        <div className="nav-in">
+          <button className="brand" onClick={home} aria-label={t.title}>
+            <Sun size={24} /> <span>{t.title}</span>
+          </button>
+          {onHome && (
+            <nav className="links" aria-label="Sections">
+              <a href="#list">{t.navList}</a>
+              <a href="#how">{t.navHow}</a>
+              <a href="#sources">{t.navSources}</a>
+            </nav>
+          )}
+          <div className="langs" role="group" aria-label="Language">
+            <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">EN</button>
+            <button aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} lang="hi">हिं</button>
+          </div>
         </div>
       </header>
 
-      <main>
-        {error && (
-          <p className="notice" role="alert">
-            {error}
-            <button onClick={() => setError(null)} aria-label="Close">×</button>
-          </p>
-        )}
+      {error && (
+        <p className="notice" role="alert">
+          {error}
+          <button onClick={() => setError(null)} aria-label="Close">×</button>
+        </p>
+      )}
 
-        {step.name === 'home' && (
-          <section className="home">
-            <h1>{t.headline}</h1>
-            <p className="lede">{t.lede}</p>
-            <button className="btn primary" onClick={scan}><CameraIcon /> {t.scan}</button>
-            <button className="link" onClick={() => setStep({ name: 'confirm' })}>{t.type}</button>
-            <Where t={t} />
-            {stats && (
-              <p className="quiet">
-                {fill(t.statsLine, { n: stats.alerts.toLocaleString(locale(lang)), m: fmtMonth(stats.last_month, lang) })}
-              </p>
-            )}
-          </section>
-        )}
-
-        {step.name === 'reading' && (
-          <section className="reading" aria-live="polite">
-            <div className="shot"><img src={step.photo} alt="" /><span className="sweep" /></div>
-            <h2>{t.reading}</h2>
-            <p className="quiet">{t.readingHint}</p>
-          </section>
-        )}
-
-        {step.name === 'confirm' && (
-          <Confirm
-            t={t}
-            photo={step.photo}
-            label={step.label}
-            onRetake={scan}
-            onSubmit={async (form) => {
-              setError(null)
-              try {
-                const result = await api.check({
-                  batch: form.batch,
-                  manufacturer: form.manufacturer || undefined,
-                  product: form.product || undefined,
-                  salts: form.salts.split(/\n|\+/).map((s) => s.trim()).filter(Boolean),
-                })
-                setStep({ name: 'result', form, result })
-              } catch (e) {
-                fail(e)
-              }
-            }}
-          />
-        )}
-
-        {step.name === 'result' && <Result t={t} lang={lang} form={step.form} result={step.result} onAgain={home} />}
-
-        <input
-          ref={fileRef}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          hidden
-          onChange={(e) => {
-            onPhoto(e.target.files?.[0])
-            e.target.value = ''
-          }}
-        />
-
-        {step.name === 'home' && (
-          <>
-            <section className="block">
-              <h2>{t.howTitle}</h2>
-              <ol className="steps">
-                {t.how.map((s, i) => <li key={i}>{s}</li>)}
-              </ol>
-            </section>
-            {recent.length > 0 && (
-              <section className="block">
-                <h2>{t.recentTitle}</h2>
-                <ul className="recent">
-                  {recent.slice(0, 5).map((r) => (
-                    <li key={r.id ?? r.batch_no}>
-                      <span className="what">
-                        {r.brand_name || r.product_name}
-                        <small>{company(r.manufacturer)} · {fmtMonth(r.report_month, lang)}</small>
-                      </span>
-                      <span className="code">{r.batch_no}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            <section className="block small">
+      {onHome && (
+        <main>
+          <Hero t={t} onCheck={(batch) => check({ batch, manufacturer: '', salts: '' })} onScan={scan} />
+          {stats && stats.by_year.length > 1 && <Ticker t={t} lang={lang} stats={stats} />}
+          {stats && stats.by_year.length > 1 && <Proof t={t} lang={lang} stats={stats} />}
+          {recent.length > 0 && <List t={t} lang={lang} rows={recent} />}
+          <Verdicts t={t} />
+          <How t={t} />
+          <section className="sources" id="sources">
+            <div className="wrap narrow">
               <h2>{t.sourcesTitle}</h2>
               <p><a href={SOURCE_NSQ} target="_blank" rel="noreferrer">{t.sources1}</a></p>
               <p><a href={SOURCE_FDC} target="_blank" rel="noreferrer">{t.sources2}</a></p>
               <p>{t.privacy}</p>
-            </section>
-          </>
-        )}
-      </main>
+            </div>
+          </section>
+        </main>
+      )}
+
+      {step.name === 'reading' && (
+        <main className="flow reading" aria-live="polite">
+          <div className="shot"><img src={step.photo} alt="" /><span className="sweep" /></div>
+          <h1>{t.reading}</h1>
+          <p className="sub">{t.readingHint}</p>
+        </main>
+      )}
+
+      {step.name === 'confirm' && (
+        <main className="flow">
+          <Confirm t={t} photo={step.photo} label={step.label} onRetake={scan} onSubmit={check} />
+        </main>
+      )}
+
+      {step.name === 'result' && (
+        <main className="flow">
+          <Result t={t} lang={lang} form={step.form} result={step.result} onAgain={home} />
+        </main>
+      )}
+
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        hidden
+        onChange={(e) => {
+          onPhoto(e.target.files?.[0])
+          e.target.value = ''
+        }}
+      />
 
       <footer className="foot">
-        <p>{t.notAdvice}</p>
-        <p>{t.footer} <a href="https://github.com/lcbasu/batch-check" target="_blank" rel="noreferrer">GitHub</a></p>
+        <div className="wrap foot-in">
+          <span className="brand small"><Sun size={18} /> {t.title}</span>
+          <p>{t.notAdvice} {t.footer}</p>
+          <p>
+            <a href="https://github.com/lcbasu/dawa-check" target="_blank" rel="noreferrer">GitHub</a>
+            {onHome && <> · {t.photoCredit}</>}
+          </p>
+        </div>
       </footer>
     </div>
   )
 }
 
-function Seal() {
+/** The verdict mark: one filled circle, one glyph. Used for the brand, every verdict and the hero card. */
+function Mark({ tone, size = 40 }: { tone: Tone; size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M7.5 12.4l3 3 6-6.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className={`mark ${tone}`} viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
+      <circle cx="20" cy="20" r="20" fill="currentColor" />
+      {tone === 'good' && <path d="M12.5 20.5l5 5L28 15" stroke="#fff" strokeWidth="3.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+      {tone === 'bad' && (
+        <>
+          <path d="M20 10.5v12" stroke="#fff" strokeWidth="3.8" strokeLinecap="round" />
+          <circle cx="20" cy="28.6" r="2.3" fill="#fff" />
+        </>
+      )}
+      {tone === 'warn' && <path d="M13 20h14" stroke="#fff" strokeWidth="3.8" strokeLinecap="round" />}
     </svg>
+  )
+}
+
+function Hero({ t, onCheck, onScan }: { t: Dict; onCheck: (batch: string) => Promise<void>; onScan: () => void }) {
+  const [batch, setBatch] = useState('')
+  const [busy, setBusy] = useState(false)
+  const go = async (b: string) => {
+    if (!b.trim()) return
+    setBusy(true)
+    await onCheck(b)
+    setBusy(false)
+  }
+  return (
+    <section className="hero">
+      <div className="wrap hero-in">
+        <div className="hero-copy">
+          <p className="kicker">{t.kicker}</p>
+          <h1 lang="hi">पहले <em>जाँचो</em>,<br />फिर खाओ।</h1>
+          <p className="tagline" lang="en">{t.tagline}</p>
+          <p className="lede">{t.lede}</p>
+          <form
+            className="box"
+            onSubmit={(e) => {
+              e.preventDefault()
+              go(batch)
+            }}
+          >
+            <label className="sr" htmlFor="batch">{t.boxLabel}</label>
+            <input
+              id="batch"
+              value={batch}
+              onChange={(e) => setBatch(e.target.value.toUpperCase())}
+              placeholder={t.boxPh}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={40}
+            />
+            <button type="button" className="scan" onClick={onScan} aria-label={t.scanLong}>
+              <CameraIcon /> <span>{t.scan}</span>
+            </button>
+            <button type="submit" className="go" disabled={busy || !batch.trim()}>{busy ? t.checking : t.check}</button>
+          </form>
+          <p className="try">
+            {t.tryReal}:
+            {EXAMPLES.map((b) => (
+              <button key={b} onClick={() => { setBatch(b); go(b) }}>{b}</button>
+            ))}
+          </p>
+        </div>
+
+        <div className="hero-art" aria-hidden="true">
+          <i className="sun" />
+          <div className="phone">
+            <div className="screen">
+              <i className="notch" />
+              <img className="cam" src={HERO_PHOTO} alt="" loading="eager" fetchPriority="high" />
+              <div className="frame"><i className="beam" /></div>
+              <div className="sheet">
+                <Mark tone="good" size={46} />
+                <strong>{t.heroSafe}</strong>
+                <span className="code">KT24117B · {t.heroSafeSub}</span>
+                <span className="chips"><span className="say"><Wave /> {t.heroListen}</span><span>{t.heroDetails}</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Brand mark: a small saffron sun, the poster's sunburst at icon size. */
+function Sun({ size = 24 }: { size?: number }) {
+  return (
+    <svg className="sunmark" viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
+      {Array.from({ length: 16 }, (_, i) => (
+        <rect key={i} x="19.2" y="1" width="1.6" height="7" rx=".8" fill="currentColor" transform={`rotate(${i * 22.5} 20 20)`} />
+      ))}
+      <circle cx="20" cy="20" r="9.5" fill="currentColor" />
+    </svg>
+  )
+}
+
+function Wave() {
+  return (
+    <svg viewBox="0 0 20 14" width="18" height="13" aria-hidden="true">
+      {[2, 6, 10, 14, 18].map((x, i) => (
+        <rect key={x} x={x - 1} y={[4, 1, 3, 0, 5][i]} width="2" height={[6, 12, 8, 14, 4][i]} rx="1" fill="currentColor" />
+      ))}
+    </svg>
+  )
+}
+
+/** A slow ticker of the real yearly counts, like the credits under a film poster. */
+function Ticker({ t, lang, stats }: { t: Dict; lang: Lang; stats: Stats }) {
+  const items = (
+    <>
+      {stats.by_year.map((y) => (
+        <span key={y.year}><b>{y.year}</b> {num(y.n, lang)}</span>
+      ))}
+      <span className="src">{t.tickerSource}</span>
+    </>
+  )
+  return (
+    <div className="ticker" aria-label={t.tickerSource}>
+      <div aria-hidden="true">{items}{items}</div>
+    </div>
+  )
+}
+
+function Proof({ t, lang, stats }: { t: Dict; lang: Lang; stats: Stats }) {
+  const years = stats.by_year
+  const last = years[years.length - 1]
+  const first = years[0]
+  const max = Math.max(...years.map((y) => y.n))
+  return (
+    <section className="proof">
+      <div className="wrap proof-in">
+        <div className="proof-copy">
+          <p className="kicker">{t.proofKicker}</p>
+          <p className="big">{num(last.n, lang)}</p>
+          <p className="proof-line">{fill(t.proofLine, { y: last.year, y0: first.year, n0: num(first.n, lang) })}</p>
+          <p className="src">{fill(t.proofSource, { from: fmtMonth(stats.first_month, lang), to: fmtMonth(stats.last_month, lang) })}</p>
+        </div>
+        <ol className="bars" aria-label={t.proofKicker}>
+          {years.map((y) => (
+            <li key={y.year} className={y === last ? 'now' : ''}>
+              <span className="n">{num(y.n, lang)}</span>
+              <span className="bar" style={{ height: `${Math.max(3, (y.n / max) * 100)}%` }} />
+              <span className="y">{y.year}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function List({ t, lang, rows }: { t: Dict; lang: Lang; rows: Hit[] }) {
+  return (
+    <section className="list" id="list">
+      <div className="wrap">
+        <div className="list-head">
+          <h2>{t.listTitle}</h2>
+          <p>{t.listLede}</p>
+        </div>
+        <div className="ledger" role="table">
+          <div className="row head" role="row">
+            <span role="columnheader">{t.colMedicine}</span>
+            <span role="columnheader">{t.colMaker}</span>
+            <span role="columnheader">{t.colBatch}</span>
+            <span role="columnheader">{t.colWhy}</span>
+          </div>
+          {rows.slice(0, 7).map((r) => (
+            <div className="row" role="row" key={`${r.batch_no}-${r.product_name}`}>
+              <span role="cell" className="med">
+                <strong>{r.brand_name || r.product_name.split(/ tablets| capsules| injection| syrup| gel| suspension/i)[0]}</strong>
+                <small>{r.brand_name ? r.product_name : fmtMonth(r.report_month, lang)}</small>
+              </span>
+              <span role="cell" className="maker">{company(r.manufacturer)}</span>
+              <span role="cell" className="code">{r.batch_no}</span>
+              <span role="cell" className="why"><i className={r.kind === 'spurious' ? 'dot bad' : 'dot warn'} />{failedOn(r.reason)}</span>
+            </div>
+          ))}
+        </div>
+        <a className="more" href={SOURCE_NSQ} target="_blank" rel="noreferrer">{t.viewSource} ↗</a>
+      </div>
+    </section>
+  )
+}
+
+function Verdicts({ t }: { t: Dict }) {
+  const items: [Tone, string, string][] = [
+    ['bad', t.v1, t.v1d],
+    ['warn', t.v2, t.v2d],
+    ['good', t.v3, t.v3d],
+  ]
+  return (
+    <section className="verdicts">
+      <div className="wrap">
+        <h2>{t.verdictsTitle}</h2>
+        <div className="three">
+          {items.map(([tone, name, d]) => (
+            <article key={tone}>
+              <Mark tone={tone} size={44} />
+              <h3>{name}</h3>
+              <p>{d}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function How({ t }: { t: Dict }) {
+  const steps = [
+    [t.how1, t.how1d],
+    [t.how2, t.how2d],
+    [t.how3, t.how3d],
+    [t.how4, t.how4d],
+  ]
+  return (
+    <section className="how" id="how">
+      <div className="wrap how-in">
+        <h2>{t.howTitle}</h2>
+        <ol>
+          {steps.map(([h, d], i) => (
+            <li key={i}>
+              <span className="i">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{h}</h3>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   )
 }
 
 function CameraIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
       <circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
     </svg>
-  )
-}
-
-/** A specimen of the printed block on the back of a strip, with the batch line marked. */
-function Where({ t }: { t: Dict }) {
-  return (
-    <figure className="where">
-      <div className="specimen" aria-hidden="true">
-        <span>Mfd. by: Sample Pharma Ltd.</span>
-        <span className="mark">B.No. KT24117B</span>
-        <span>Mfg. 03/2026 &nbsp; Exp. 02/2028</span>
-      </div>
-      <figcaption>
-        <strong>{t.whereTitle}</strong>
-        {t.whereHint}
-      </figcaption>
-    </figure>
   )
 }
 
@@ -241,23 +458,23 @@ function Confirm({ t, photo, label, onRetake, onSubmit }: { t: Dict; photo?: str
   const [form, setForm] = useState<Form>(() => ({
     batch: label?.batch_no ?? '',
     manufacturer: label?.manufacturer ?? '',
-    product: [label?.brand_name, label?.product_name].filter(Boolean).join(' · '),
     salts: (label?.salts ?? []).map((s) => [s.name, s.strength].filter(Boolean).join(' ')).join('\n'),
   }))
   const [busy, setBusy] = useState(false)
   const unsure = new Set(label?.unreadable ?? [])
-  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value })
+  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm({ ...form, [k]: k === 'batch' ? e.target.value.toUpperCase() : e.target.value })
 
   return (
     <section className="confirm">
       {photo && (
         <div className="photo-row">
           <img src={photo} alt="" />
-          <button className="link" onClick={onRetake}>{t.retake}</button>
+          <button className="text-btn" onClick={onRetake}>{t.retake}</button>
         </div>
       )}
       <h1>{t.confirmTitle}</h1>
-      <p className="lede">{t.confirmHint}</p>
+      <p className="sub">{t.confirmHint}</p>
       <form
         onSubmit={async (e) => {
           e.preventDefault()
@@ -269,17 +486,17 @@ function Confirm({ t, photo, label, onRetake, onSubmit }: { t: Dict; photo?: str
       >
         <label className={unsure.has('batch_no') ? 'unsure' : ''}>
           <span>{t.batch}</span>
-          <input className="code-input" value={form.batch} onChange={set('batch')} placeholder={t.batchPh} autoCapitalize="characters" autoComplete="off" spellCheck={false} required maxLength={40} autoFocus={!label} />
+          <input className="code big-input" value={form.batch} onChange={set('batch')} autoCapitalize="characters" autoComplete="off" spellCheck={false} required maxLength={40} autoFocus={!label} />
         </label>
         <label className={unsure.has('manufacturer') ? 'unsure' : ''}>
           <span>{t.maker} <em>{t.optional}</em></span>
           <input value={form.manufacturer} onChange={set('manufacturer')} placeholder={t.makerPh} maxLength={200} />
         </label>
         <label className={unsure.has('salts') ? 'unsure' : ''}>
-          <span>{t.salts} <em>{t.optional} · {t.saltsHint}</em></span>
+          <span>{t.salts} <em>{t.saltsHint}</em></span>
           <textarea rows={3} value={form.salts} onChange={set('salts')} />
         </label>
-        <button className="btn primary" disabled={busy || !form.batch.trim()}>{busy ? t.checking : t.check}</button>
+        <button className="primary" disabled={busy || !form.batch.trim()}>{busy ? t.checking : t.check}</button>
       </form>
     </section>
   )
@@ -291,26 +508,25 @@ function Result({ t, lang, form, result, onAgain }: { t: Dict; lang: Lang; form:
   const bans = result.combination.banned
   const general = bans.filter((b) => !b.dosage_form)
   const formOnly = bans.filter((b) => b.dosage_form)
-  const tone = v === 'flagged' ? 'bad' : v === 'clear' ? 'good' : 'warn'
+  const tone: Tone = v === 'flagged' || v === 'listed' || general.length > 0 ? 'bad' : v === 'clear' ? 'good' : 'warn'
 
   return (
-    <section className="result" aria-live="polite">
-      <div className={`verdict ${general.length > 0 ? 'bad' : tone}`}>
-        <VerdictIcon tone={general.length > 0 ? 'bad' : tone} />
-        <h1>{t[v]}</h1>
-        <p>{t[`${v}Sub` as keyof Dict] as string}</p>
-        {general.length > 0 && (
-          <div className="also">
-            <h1>{t.banned}</h1>
-            <p>{t.bannedSub}</p>
-          </div>
-        )}
-      </div>
+    <section className={`result ${tone}`} aria-live="polite">
+      <Mark tone={tone} size={64} />
+      <p className="batch-echo code">{form.batch}</p>
+      <h1>{t[v]}</h1>
+      <p className="sub">{t[`${v}Sub` as keyof Dict]}</p>
+      {general.length > 0 && (
+        <div className="also">
+          <h1>{t.banned}</h1>
+          <p className="sub">{t.bannedSub}</p>
+        </div>
+      )}
 
       <Listen
         t={t}
         lang={lang}
-        payload={{ verdict: v, banned: general.length > 0, product: top?.product_name ?? form.product, batch: form.batch, month: top?.report_month, reason: top?.reason ?? undefined }}
+        payload={{ verdict: v, banned: general.length > 0, product: top?.product_name, batch: form.batch, month: top?.report_month, reason: top?.reason ?? undefined }}
       />
 
       {top && (
@@ -328,19 +544,19 @@ function Result({ t, lang, form, result, onAgain }: { t: Dict; lang: Lang; form:
             {top.firm_reply && (<><dt>{t.firmReply}</dt><dd>{top.firm_reply}</dd></>)}
           </dl>
           {result.batch.hits.length > 1 && (
-            <p className="quiet">+{result.batch.hits.length - 1} {lang === 'hi' ? 'और मिलान' : 'more matches'}: {result.batch.hits.slice(1, 4).map((h) => `${h.batch_no} (${company(h.manufacturer)})`).join(', ')}</p>
+            <p className="note">+{result.batch.hits.length - 1}: {result.batch.hits.slice(1, 4).map((h) => `${h.batch_no} (${company(h.manufacturer)})`).join(', ')}</p>
           )}
-          <a className="out" href={SOURCE_NSQ} target="_blank" rel="noreferrer">{t.viewSource} ↗</a>
+          <a className="more" href={SOURCE_NSQ} target="_blank" rel="noreferrer">{t.viewSource} ↗</a>
         </section>
       )}
 
       {general.length > 0 && (
         <section className="detail">
-          <h2>{t.notification}</h2>
+          <h2>{t.banTitle}</h2>
           {general.map((b) => (
-            <p key={b.notification + b.combination}>{b.combination}<br /><span className="quiet">{b.notification}, {fmtDay(b.notified_on, lang)}</span></p>
+            <p key={b.notification + b.combination}>{b.combination}<br /><span className="note">{b.notification}, {fmtDay(b.notified_on, lang)}</span></p>
           ))}
-          <a className="out" href={SOURCE_FDC} target="_blank" rel="noreferrer">{t.viewSource} ↗</a>
+          <a className="more" href={SOURCE_FDC} target="_blank" rel="noreferrer">{t.viewSource} ↗</a>
         </section>
       )}
 
@@ -348,39 +564,23 @@ function Result({ t, lang, form, result, onAgain }: { t: Dict; lang: Lang; form:
         <section className="detail">
           <h2>{t.formBanned}</h2>
           {formOnly.map((b) => (
-            <p key={b.notification + b.dosage_form}>{t.onlyAs} {b.dosage_form}<br /><span className="quiet">{b.combination}, {b.notification}</span></p>
+            <p key={b.notification + b.dosage_form}>{t.onlyAs} {b.dosage_form}<br /><span className="note">{b.combination}, {b.notification}</span></p>
           ))}
         </section>
       )}
 
-      {bans.length === 0 && result.combination.checked && <p className="quiet ok-line">✓ {t.comboOk}</p>}
+      {bans.length === 0 && result.combination.checked && <p className="note ok">✓ {t.comboOk}</p>}
 
-      <button className="btn secondary" onClick={onAgain}>{t.again}</button>
-      <p className="quiet center">
+      <button className="secondary" onClick={onAgain}>{t.again}</button>
+      <p className="note center">
         {fill(t.checkedAgainst, {
-          n: result.data.alerts.toLocaleString(locale(lang)),
+          n: num(result.data.alerts, lang),
           from: fmtMonth(result.data.first_month, lang),
           to: fmtMonth(result.data.last_month, lang),
           c: result.data.banned_combinations,
         })}
       </p>
     </section>
-  )
-}
-
-function VerdictIcon({ tone }: { tone: 'bad' | 'warn' | 'good' }) {
-  return (
-    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-      <circle cx="20" cy="20" r="19" fill="currentColor" />
-      {tone === 'good' ? (
-        <path d="M12 20.5l5.5 5.5L28.5 14" stroke="#fff" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      ) : (
-        <>
-          <path d="M20 10.5v12" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" />
-          <circle cx="20" cy="28.5" r="2.1" fill="#fff" />
-        </>
-      )}
-    </svg>
   )
 }
 
@@ -410,33 +610,16 @@ function Listen({ t, lang, payload }: { t: Dict; lang: Lang; payload: Record<str
     }
   }
   const mine = lang === 'hi' ? 'hi-IN' : 'en-IN'
+  const on = (c: string) => playing === c
   return (
     <div className="listen">
-      <button className="btn primary" onClick={() => play(mine)} aria-pressed={playing === mine}>
-        {playing === mine ? (loading ? <span className="dots" aria-label="Loading" /> : <StopIcon />) : <SpeakerIcon />}
-        {playing === mine && !loading ? t.stop : t.listen}
+      <button className="primary" onClick={() => play(mine)} aria-pressed={on(mine)}>
+        {on(mine) && loading ? <span className="spin" /> : <Wave />} {on(mine) && !loading ? t.stop : t.listen}
       </button>
-      <button className="link" onClick={() => play(t.otherCode)} lang={t.otherCode.slice(0, 2)}>
-        {playing === t.otherCode ? t.stop : t.listenOther}
+      <button className="pill-btn" onClick={() => play(t.otherCode)} lang={t.otherCode.slice(0, 2)} aria-pressed={on(t.otherCode)}>
+        {on(t.otherCode) ? t.stop : t.listenOther}
       </button>
-      {msg && <p className="quiet">{msg}</p>}
+      {msg && <p className="note">{msg}</p>}
     </div>
-  )
-}
-
-function SpeakerIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />
-      <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function StopIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" />
-    </svg>
   )
 }

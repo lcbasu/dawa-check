@@ -1,8 +1,8 @@
-# Batch Check
+# Dawa Check
 
 **Is your medicine on the government's failed list?**
 
-Photograph the back of an Indian medicine strip. Batch Check reads the batch number, maker and ingredients, then checks them against:
+Photograph the back of an Indian medicine strip. Dawa Check reads the batch number, maker and ingredients, then checks them against:
 
 - every **Not of Standard Quality** and **spurious** drug alert India's regulator (CDSCO) has published since January 2019, about 7,300 failed batches, and
 - every **fixed-dose combination banned** under Section 26A of the Drugs and Cosmetics Act that is still in force.
@@ -13,7 +13,7 @@ Built on AWS Amplify Gen 3, Amazon Nova 2 Lite and Amazon Polly.
 
 ## Why
 
-CDSCO publishes a list of failed batches every month: tablets that don't dissolve, wrong strength, fakes. The list sits on a government website as a table almost nobody reads. The medicine is often still on the shelf. Batch Check puts that list behind a phone camera.
+CDSCO publishes a list of failed batches every month: tablets that don't dissolve, wrong strength, fakes. The list sits on a government website as a table almost nobody reads. The medicine is often still on the shelf. Dawa Check puts that list behind a phone camera.
 
 ## How it works
 
@@ -88,7 +88,7 @@ For weekly refreshes, add repository secrets `BATCH_CHECK_URL` and `SYNC_TOKEN`,
 - A batch **not** on the list is not proof of quality. Most batches are never tested.
 - Batch numbers aren't unique across companies, which is why the maker check exists.
 - The data is as current as CDSCO's last monthly list; the app shows the latest month it holds.
-- Batch Check reports public government alerts. It is not medical advice and is not affiliated with CDSCO or the Government of India.
+- Dawa Check reports public government alerts. It is not medical advice and is not affiliated with CDSCO or the Government of India.
 
 ## License
 
