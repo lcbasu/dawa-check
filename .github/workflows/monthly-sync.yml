@@ -1,0 +1,18 @@
+# Pull the newest CDSCO alerts into the deployed app every week (CDSCO publishes monthly, on no fixed day).
+# Set two repository secrets: BATCH_CHECK_URL (your deployed URL) and SYNC_TOKEN.
+name: Sync CDSCO alerts
+on:
+  schedule: [{ cron: '17 3 * * 1' }]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  sync:
+    if: ${{ vars.SYNC_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Sync the last two months
+        env:
+          URL: ${{ secrets.BATCH_CHECK_URL }}
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: curl -fsS -m 290 -X POST -H "Authorization: Bearer $SYNC_TOKEN" "${URL%/}/api/admin/sync"

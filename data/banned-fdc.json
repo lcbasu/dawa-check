@@ -1,0 +1,3390 @@
+{
+ "source": "Central Drugs Standard Control Organisation (CDSCO), Drugs > FDC: fixed dose combinations prohibited under Section 26A of the Drugs and Cosmetics Act, 1940. Parsed from the published lists (consolidated status list as on 22.11.2021, and the 2023, 2024 and 2026 notifications). Entries the consolidated list marks as stayed, revoked, quashed or under examination are excluded. Class-level bans (e.g. \"vitamins with analgesics\") are not machine-matchable and are not included.",
+ "retrieved": "2026-12-09",
+ "items": [
+  {
+   "combination": "Flupenthixol +Melitracen for human use 18.6.2013 and",
+   "notification": "G.S.R.377 (E) dated 498 (E) Dated 11.07.",
+   "notified_on": "2014-07-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Diclofenac",
+   "notification": "S.O. 4380(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Cetirizine +Caffeine",
+   "notification": "S.O. 4381(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Tizanidine",
+   "notification": "S.O. 4382(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol +Cetirizine + Caffeine",
+   "notification": "S.O. 4383(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine + Paracetamol+ Domperidone",
+   "notification": "S.O. 4385(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diclofenac + Tramadol + Paracetamol",
+   "notification": "S.O. 4386(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diclofenac + Paracetamol + Chlorzoxazone + Famotidine",
+   "notification": "S.O. 4387(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naproxen + Paracetamol",
+   "notification": "S.O. 4388(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Serratiopeptidase",
+   "notification": "S.O. 4389(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Pitofenone + Fenpiverinium + Benzyl alcohol",
+   "notification": "S.O. 4391(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Omeprazole + Paracetamol + Diclofenac",
+   "notification": "S.O. 4392(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Tamsulosin +Diclofenac",
+   "notification": "S.O. 4394(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Phenylephirine + Chlorpheniramine + Dextromethorphan + Caffeine",
+   "notification": "S.O. 4395(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diclofenac + Zinc Carnosine",
+   "notification": "S.O. 4396(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diclofenac + Paracetamol + Chlorpheniramine maleate + Magnesium trisillicate",
+   "notification": "S.O. 4397(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Pseudoephedrine + Cetirizine",
+   "notification": "S.O. 4398(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Lornoxicam + Paracetamol + Trypsin",
+   "notification": "S.O. 4400(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Mefenamic Acid + Ranitidine + Dicyclomine",
+   "notification": "S.O. 4401(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Dicyclomine",
+   "notification": "S.O. 4402(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Heparin + Diclofenac",
+   "notification": "S.O. 4403(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine Manganese + Boron + Copper + Zinc",
+   "notification": "S.O. 4404(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Tapentadol",
+   "notification": "S.O. 4405(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Tranexamic Acid + Proanthocyanidin",
+   "notification": "S.O. 4406(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Lornoxicam + Paracetamol + Tramadol",
+   "notification": "S.O. 4407(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Lornoxicam + Paracetamol + Serratiopeptidase",
+   "notification": "S.O. 4408(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diclofenac + Paracetamol+ Magnesium trisilicate",
+   "notification": "S.O. 4409(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Domperidone + Caffeine",
+   "notification": "S.O. 4410(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Combi kit of 3 tablets of Serratiopeptidase (enteric coated 20000 units) + Diclofenac Potassium & 2 tablets of Doxycycline",
+   "notification": "S.O. 4412(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aceclofenac + Paracetamol + Famotidine",
+   "notification": "S.O. 4414(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aceclofenac + Zinc Carnosine",
+   "notification": "S.O. 4415(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Disodium Hydrogen Citrate +Caffeine",
+   "notification": "S.O. 4416(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol+ D L Methionine",
+   "notification": "S.O. 4417(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Disodium Hydrogen citrate + Paracetamol",
+   "notification": "S.O. 4418(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Caffeine + Codeine Phosphate",
+   "notification": "S.O. 4419(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Azithromycin + Cefixime",
+   "notification": "S.O. 4422(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amoxicillin + Dicloxacillin",
+   "notification": "S.O. 4423(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Azithromycin + Levofloxacin",
+   "notification": "S.O. 4424(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefixime + Linezolid",
+   "notification": "S.O. 4425(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amoxicillin + Cefixime + Potassium Clavulanic Acid",
+   "notification": "S.O. 4426(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ofloxacin + Nitazoxanide",
+   "notification": "S.O. 4427(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefpodoxime Proxetil + Levofloxacin",
+   "notification": "S.O. 4428(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levofloxacin + Ornidazole + Alpha Tocopherol Acetate",
+   "notification": "S.O. 4430(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimorazole + Ofloxacin",
+   "notification": "S.O. 4431(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Azithromycin + Ofloxacin",
+   "notification": "S.O. 4432(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amoxycillin + Tinidazole",
+   "notification": "S.O. 4433(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Doxycycline + Serratiopeptidase",
+   "notification": "S.O. 4434(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefixime + Levofloxacin",
+   "notification": "S.O. 4435(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ofloxacin + Metronidazole + Zinc Acetate",
+   "notification": "S.O. 4436(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diphenoxylate + Atropine + Furazolidone",
+   "notification": "S.O. 4437(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ciprofloxacin + Phenazopyridine",
+   "notification": "S.O. 4439(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Azithromycin + Cefpodoxime",
+   "notification": "S.O. 4441(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Lignocaine + Clotrimazole + Ofloxacin + Beclomethasone",
+   "notification": "S.O. 4442(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefuroxime + Linezolid",
+   "notification": "S.O. 4443(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ofloxacin + Ornidazole + Zinc bis glycinate",
+   "notification": "S.O. 4444(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metronidazole + Norfloxacin",
+   "notification": "S.O. 4445(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ciprofloxacin + Fluticasone + Clotrimazole + Neomycin",
+   "notification": "S.O. 4446(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metronidazole + Tetracycline",
+   "notification": "S.O. 4447(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cephalexin + Neomycin + Prednisolone",
+   "notification": "S.O. 4448(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Azithromycin + Ambroxol",
+   "notification": "S.O. 4449(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cilnidipine + metoprolol succinate + metoprolol tartrate",
+   "notification": "S.O. 4450(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "L-Arginine + Sildenafil",
+   "notification": "S.O. 4451(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Atorvastatin + Vitamin D3 + Folic acid Vitamin B12+ Pyridoxine",
+   "notification": "S.O. 4452(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metformin + Atorvastatin",
+   "notification": "S.O. 4453(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clindamycin + Telmisartan",
+   "notification": "S.O. 4454(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Olmesartan + Hydrochlorothiazide + Chlorthalidone",
+   "notification": "S.O. 4455(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "L-5-Methyl tera hydrofolate calcium + Escitalopram",
+   "notification": "S.O. 4456(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Promethazine",
+   "notification": "S.O. 4457(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Betahistine + Ginkgo Biloba Extract + Vinpocetine + Piracetam",
+   "notification": "S.O. 4458(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Diethyl Carbamazine",
+   "notification": "S.O. 4459(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Doxylamine + Pyridoxine + Mefenamic Acid + Paracetamol",
+   "notification": "S.O. 4460(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Drotaverine + Clidinium",
+   "notification": "S.O. 4461(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Flupentixol + Escitalopram",
+   "notification": "S.O. 4462(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gabapentin + Mecobalamin + Pyridoxine + Thiamine",
+   "notification": "S.O. 4463(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Imipramine + Chlordiazepoxide + Trifluoperazine +Trihexyphenidyl",
+   "notification": "S.O. 4464(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpromazine +Trihexyphenidyl",
+   "notification": "S.O. 4465(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ursodeoxycholic Acid + Silymarin",
+   "notification": "S.O. 4466(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metformin 1000/1000/500/500mg + Pioglitazone 7.5/7.5/7.5/7.5mg + Glimepiride 1/2/1/2mg",
+   "notification": "S.O. 4467(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Voglibose + Metformin + Chromium Picolinate",
+   "notification": "S.O. 4469(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pioglitazone 7.5/7.5mg + Metformin 500/1000mg",
+   "notification": "S.O. 4470(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metformin 850mg + Pioglitazone 7.5mg + Glimepiride 2mg",
+   "notification": "S.O. 4473(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metformin 850mg + Pioglitazone 7.5mg + Glimepiride1mg",
+   "notification": "S.O. 4474(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metformin SR30mg/60mg + Pioglitazone7.5mg/7.5mg",
+   "notification": "S.O. 4475(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Voglibose + Pioglitazone + Metformin",
+   "notification": "S.O. 4476(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pioglitazone 15mg + Metformin 850mg",
+   "notification": "S.O. 4481(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metformin +Chromium Polynicotinate",
+   "notification": "S.O. 4484(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "notification": "S.O. 4487(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chloramphenicol + Lignocaine",
+   "notification": "S.O. 4488(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chloramphenicol +Ofloxacin + Lignocaine Propylene glycol",
+   "notification": "S.O. 4489(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ofloxacin + Clotrimazole + Betamethasone + Lignocaine",
+   "notification": "S.O. 4491(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gentamicin Betamethasone + Lignocaine",
+   "notification": "S.O. 4492(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clotrimazole + Beclomethasone + Ofloxacin + Lignocaine",
+   "notification": "S.O. 4493(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Beclomethasone + Clotrimazole + Chloramphenicol + Gentamycin + Lignocaine Ear drops",
+   "notification": "S.O. 4494(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Flunarizine + Paracetamol +Domperidone",
+   "notification": "S.O. 4495(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Rabeprazole + Zinccarnosine",
+   "notification": "S.O. 4496(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Magaldrat + Famotidine + Simethicone",
+   "notification": "S.O. 4497(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cyproheptadine + Thiamine",
+   "notification": "S.O. 4498(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Magaldrate + Ranitidine + Pancreatin + Domperidone",
+   "notification": "S.O. 4499(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ranitidine + Magaldrate + Simethicone",
+   "notification": "S.O. 4500(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Magaldrate + Papain + Fungal diastase + Simethicone",
+   "notification": "S.O. 4501(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Rabeprazole + Zinc + Domperidone",
+   "notification": "S.O. 4502(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Famotidine + Oxytacaine + Magaldrate",
+   "notification": "S.O. 4503(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ranitidine + Domperidone + Simethicone",
+   "notification": "S.O. 4504(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Alginic Acid + Sodium Bicarbonate + Dried Aluminium Hydroxide + Magnesium Hydroxide",
+   "notification": "S.O. 4505(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Furazolidone + Metronidazole + Loperamide",
+   "notification": "S.O. 4507(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Rabeprazole + Diclofenac + Paracetamol",
+   "notification": "S.O. 4508(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ranitidine + Magaldrate",
+   "notification": "S.O. 4509(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Norfloxacin + Metronidazole + Zinc Acetate",
+   "notification": "S.O. 4510(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Zinc Carnosine + Oxetacaine",
+   "notification": "S.O. 4511(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Oxetacaine + Magaldrate + Famotidine",
+   "notification": "S.O. 4512(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pantoprazole (as Enteric Coated Tablet) + Zinc Carnosine (as Film",
+   "notification": "S.O. 4513(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Zinc Carnosine + Magnesium Hydroxide +Dried Aluminium Hydroxide + Simethicone",
+   "notification": "S.O. 4514(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Zinc Carnosine + Sucralfate",
+   "notification": "S.O. 4515(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clindamycin+ Clotrimazole + Lactic Acid Bacillus",
+   "notification": "S.O. 4517(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sildenafil + Estradiol Valerate",
+   "notification": "S.O. 4518(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clomifene Citrate + Ubidecarenone + Zinc + Methylcobalamin + Selenium + Levocarnitine Tartrate + L-Arginine",
+   "notification": "S.O. 4519(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Thyroxine + Pyridoxine + Folic Acid",
+   "notification": "S.O. 4520(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gentamycin + Dexamethasone + Chloramphenicol +Tobramycin + Ofloxacin",
+   "notification": "S.O. 4521(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Levocetirizine + Phenylephrine + Zinc",
+   "notification": "S.O. 4522(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Loratadine + Phenylephrine + Ambroxol",
+   "notification": "S.O. 4523(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Bromhexine + Phenylephrine + Chlorepheniramine Maleate",
+   "notification": "S.O. 4524(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + bromhexine + Guaiphenesin",
+   "notification": "S.O. 4525(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol Dextromethorphan + Caffeine",
+   "notification": "S.O. 4526(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Phenylephrine +Caffeine + Levocetirizine",
+   "notification": "S.O. 4527(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Azithromycin + Acebrophyline",
+   "notification": "S.O. 4528(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diphenhydramine +Terpine + Ammonium Chloride + Sodium Chloride + Menthol",
+   "notification": "S.O. 4529(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Paracetamol + Cetrizine + Phenylephrine",
+   "notification": "S.O. 4530(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Pseudoepheridine + Caffeine",
+   "notification": "S.O. 4531(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Phenylephrine + Paracetamol + Zinc Gluconate",
+   "notification": "S.O. 4533(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ambroxol + Phenylephrine + Chlorpheniramine Maleate + Menthol",
+   "notification": "S.O. 4534(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethophen + Bromhexine + Chlorpheniramine maleate + Guaiphenesin",
+   "notification": "S.O. 4535(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine + Ambroxol + Phenylephrine",
+   "notification": "S.O. 4536(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Chlorpheniramine + Chlorpheniramine maleate",
+   "notification": "S.O. 4537(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Ambroxol + Guaiphenesin + Ammonium chloride + Phenylephrine + Menthol",
+   "notification": "S.O. 4538(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Phenylephrine + Caffeine",
+   "notification": "S.O. 4539(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Triprolidine + Phenylephrine",
+   "notification": "S.O. 4540(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Terpinhydrate + Dextromethorphan + Menthol",
+   "notification": "S.O. 4541(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Menthol",
+   "notification": "S.O. 4542(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Codeine + Sodium citrate + Menthol syrup",
+   "notification": "S.O. 4543(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Enrofloxacin + Bromhexin",
+   "notification": "S.O. 4544(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Bromhexine +Dextromethorphan +Phenylephrine + Menthol",
+   "notification": "S.O. 4545(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levofloxacin + Bromhexine",
+   "notification": "S.O. 4546(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine + Ranitidine",
+   "notification": "S.O. 4547(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine +Paracetamol",
+   "notification": "S.O. 4548(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Dextromethorphan + Phenylephrine Zinc gluconate + Paracetamol + Menthol",
+   "notification": "S.O. 4549(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Pseudoephedrine + Dextromethorphan + Cetirizine",
+   "notification": "S.O. 4550(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diphenhydramine + Guaiphenesin + Ammonium chloride + Bromhexine",
+   "notification": "S.O. 4551(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine +Paracetamol",
+   "notification": "S.O. 4552(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphen + Promethazine",
+   "notification": "S.O. 4553(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diethylcabamazine citrate+ Cetirizine+ Guaiphenesin",
+   "notification": "S.O. 4554(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pseudoephedrine + Dextromethorphan + Cetirizine",
+   "notification": "S.O. 4555(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine+ Phenylephrine + Dextromethophan + Menthol",
+   "notification": "S.O. 4556(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ambroxol + Terbutaline + Dextromethorphan",
+   "notification": "S.O. 4557(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Chlorpheniramine + Guaiphenesin",
+   "notification": "S.O. 4558(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Terbutaline +Bromhexine +Guaiphenesin + Dextromethorphan",
+   "notification": "S.O. 4559(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Tripolidine +Phenylephrine",
+   "notification": "S.O. 4560(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Dextromethorphan + Chlorpheniramine",
+   "notification": "S.O. 4561(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pholcodine + Phenylephrine + Promethazine",
+   "notification": "S.O. 4562(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Codeine + Levocetirizine + Menthol",
+   "notification": "S.O. 4563(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Ambroxol + Guaifenesin + Phenylephrine + Chlorpheniramine",
+   "notification": "S.O. 4564(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine +Phenylephrine + Dextromethorphan +Menthol",
+   "notification": "S.O. 4565(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Roxithromycin + Serratiopeptidase",
+   "notification": "S.O. 4566(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Phenylephrine + Triprolidine",
+   "notification": "S.O. 4567(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Acetaminophen + Loratadine + Ambroxol + Phenylephrine",
+   "notification": "S.O. 4568(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Acetaminophen + Dextromethorphan+ Phenyephrine + Zinc gluconate",
+   "notification": "S.O. 4569(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diphenhydramine + Guaifenesin + Bromhexine + Ammonium Chloride + Menthol",
+   "notification": "S.O. 4570(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Dextromethorphan + Zinc Gluconate + Menthol",
+   "notification": "S.O. 4571(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Phenylephrine + Desloratadine + Zinc Gluconate+ Ambroxol",
+   "notification": "S.O. 4572(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine + Montelukast + Acebrophylline",
+   "notification": "S.O. 4573(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Phenylephrine + Ammonium chloride + Menthol",
+   "notification": "S.O. 4574(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Bromhexine + Guaiphenesin + Menthol",
+   "notification": "S.O. 4575(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Acrivastine + Paracetamol + Caffeine + Phenylephrine",
+   "notification": "S.O. 4576(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline +Carboxy Methyl cellulose + Menthol +Camphor +Phenylephrine",
+   "notification": "S.O. 4577(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Cetirizine",
+   "notification": "S.O. 4578(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Paracetamol + Levocetirizine + Phenylephrine + caffeine",
+   "notification": "S.O. 4579(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Terbutaline +Ambroxol + Guaiphenesin + Zinc + Menthol",
+   "notification": "S.O. 4580(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Codeine + Chlorpheniramine + Alcohol syrup",
+   "notification": "S.O. 4581(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Phenylephrine + Guaifenesin + Triprolidine",
+   "notification": "S.O. 4582(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diethylcarbamazine +Cetirizine + Ambroxol",
+   "notification": "S.O. 4583(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ethylmorphine + Noscapine + Chlorpheniramine Maleate",
+   "notification": "S.O. 4584(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Dextromethorphan +Ambroxol",
+   "notification": "S.O. 4585(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Phenylephrine Zinc Gluconate",
+   "notification": "S.O. 4587(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Phenylephrine + Cetirizine + Paracetamol + Caffeine",
+   "notification": "S.O. 4588(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine + Dextromethorphan + Zinc",
+   "notification": "S.O. 4589(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Phenylephrine + Levocetirizine + Caffeine",
+   "notification": "S.O. 4590(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Ammonium Chloride +Sodium Chloride",
+   "notification": "S.O. 4591(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Dextromethorphan + Bromhexine + Phenylephrine + Diphenhydramine",
+   "notification": "S.O. 4592(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol + Bromhexine + Guaiphenesin + Menthol",
+   "notification": "S.O. 4593(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Ammonium Chloride + Noscapine + Sodium Citrate",
+   "notification": "S.O. 4594(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Dextromethorphan + Bromhexine + Guaifenesin",
+   "notification": "S.O. 4595(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diethylcarbamazine + Chlorpheniramine +Guaifenesin",
+   "notification": "S.O. 4596(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketotifen + Cetirizine",
+   "notification": "S.O. 4597(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Terbutaline +Bromhexine +Etofylline",
+   "notification": "S.O. 4598(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketotifen + Theophylline",
+   "notification": "S.O. 4599(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ambroxol + Salbutamol +Theophylline",
+   "notification": "S.O. 4600(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Nimesulide + Phenylephrine",
+   "notification": "S.O. 4601(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chloropheniramine + Phenylephrine + Paracetamol + Zinc Gluconate",
+   "notification": "S.O. 4602(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Acetaminophen + Guaifenesin + Dextromethorphan + Chlorpheniramine",
+   "notification": "S.O. 4603(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Dextromethorphan + Phenylephrine + Tulsi",
+   "notification": "S.O. 4604(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Phenylephrine + Paracetamol + Ambroxol + Caffeine",
+   "notification": "S.O. 4605(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Guaifenesin + Dextromethorphan",
+   "notification": "S.O. 4606(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine + Paracetamol + Phenylephrine + Caffeine",
+   "notification": "S.O. 4607(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketotifen + Levocetirizine",
+   "notification": "S.O. 4608(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol +Levocetirizine + Phenylephrine + Zinc Gluconate",
+   "notification": "S.O. 4609(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Phenylephrine + Triprolidine +Caffeine",
+   "notification": "S.O. 4610(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Caffeine+ Paracetamol + Phenylephrine + Cetirizine",
+   "notification": "S.O. 4611(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan+ Phenylephrine +Guaifenesin",
+   "notification": "S.O. 4612(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ambroxol + Levocetirizine +Phenylephrine +Guaiphenesin +Menthol",
+   "notification": "S.O. 4613(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pseudoephedrine + Cetirizine",
+   "notification": "S.O. 4614(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Chlorpheniramine + Ammonium Chloride + Menthol",
+   "notification": "S.O. 4615(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol + Aminophylline + Guaifenesin",
+   "notification": "S.O. 4617(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol+ Theophylline +Bromhexine",
+   "notification": "S.O. 4618(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Dextromethorphan + Guaifenesin + Phenylephrine",
+   "notification": "S.O. 4619(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Caffeine + Paracetamol + Chlorpheniramine",
+   "notification": "S.O. 4620(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ammonium Chloride + Dextromethorphan + Cetirizine + Menthol",
+   "notification": "S.O. 4621(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Paracetamol + Cetirizine + Phenylephrine",
+   "notification": "S.O. 4622(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Terpin + Antimony Potassium Tartrate + Ammonium chloride + Sodium Citrate + Menthol",
+   "notification": "S.O. 4623(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Terbutaline Sulphate + Etofylline + Ambroxol",
+   "notification": "S.O. 4624(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Codeine + Chlorpheniramine",
+   "notification": "S.O. 4625(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Pseudoephedrine + Cetirizine + Caffeine",
+   "notification": "S.O. 4626(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Ammonium Chloride + Menthol",
+   "notification": "S.O. 4627(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Phenylephrine + Tripolidine + Menthol",
+   "notification": "S.O. 4629(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol + Cetirizine+ Ambroxol",
+   "notification": "S.O. 4630(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Guaifenesin + Chlorpheniramine",
+   "notification": "S.O. 4631(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Cetirizine +Phenylephrine",
+   "notification": "S.O. 4632(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline + Chlorpheniramine+ Zinc Sulphate +Boric Acid +",
+   "notification": "S.O. 4633(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Phenylephrine + Guaifenesin + Cetirizine + Acetaminophen",
+   "notification": "S.O. 4634(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Guaifenesin + Bromhexine + Chlorpheniramine + Paracetamol",
+   "notification": "S.O. 4635(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Ammonium Chloride + Chloroform + Menthol",
+   "notification": "S.O. 4636(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol + Choline Theophylinate + Ambroxol",
+   "notification": "S.O. 4637(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pseudoephedrine +Bromhexine",
+   "notification": "S.O. 4638(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine + Nimesulide",
+   "notification": "S.O. 4639(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Cetirizine + Guaifenesin + Ammonium Chloride",
+   "notification": "S.O. 4640(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ambroxol + Salbutamol + Choline Theophyllinate + Menthol",
+   "notification": "S.O. 4641(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol +Chlorpheniramine + Ambroxol + Guaifenesin + Phenylephrine",
+   "notification": "S.O. 4642(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Vasaka + Tolubalsam + Ammonium Chloride + Sodium Citrate + Menthol",
+   "notification": "S.O. 4643(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Bromhexine + Menthol",
+   "notification": "S.O. 4644(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Ambroxol + Ammonium Chloride + Chlorpheniramine + Menthol",
+   "notification": "S.O. 4645(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Phenylephrine + Cetirizine + Zinc + Menthol",
+   "notification": "S.O. 4646(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Terbutaline + N-AcetylL - Cysteine + Guaifenesin",
+   "notification": "S.O. 4647(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Calcium Gluconate + Levocetirizine",
+   "notification": "S.O. 4648(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Levocetirizine + Pseudoephedrine",
+   "notification": "S.O. 4649(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol + Choline Theophylinate + Carbocisteine",
+   "notification": "S.O. 4650(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Vitamin C",
+   "notification": "S.O. 4651(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Calcium Gluconate + Chlorpheniramine + Vitamin C",
+   "notification": "S.O. 4652(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Paracetamol+ Pseudoephedrine + Caffeine",
+   "notification": "S.O. 4653(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Guaifenesin + Bromhexine + Chlorpheniramine + Phenylephrine + Paracetamol + Serratiopeptidase (as enteric coated granules) 10000 S P Units",
+   "notification": "S.O. 4654(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Pheniramine",
+   "notification": "S.O. 4655(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Betamethasone+ Fusidic Acid + Gentamycin+ Tolnaftate + Iodochlorhydroxyquinoline (ICHQ)",
+   "notification": "S.O. 4656(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clobetasol + Ofloxacin + Miconazole + Zinc Sulphate",
+   "notification": "S.O. 4657(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clobetasole + Gentamicin + Miconazole + Zinc Sulphate",
+   "notification": "S.O. 4658(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine + Ambroxol + Phenylephrine + Paracetamol",
+   "notification": "S.O. 4659(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Permethrin + Cetrimide + Menthol",
+   "notification": "S.O. 4660(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Beclomethasone + Clotimazole + Neomycin + Iodochlorohydroxyquinone",
+   "notification": "S.O. 4661(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Neomycin +Doxycycline",
+   "notification": "S.O. 4662(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ciprofloxacin +Fluocinolone + Clotrimazole + Neomycin + Chlorocresol",
+   "notification": "S.O. 4663(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clobetasol +Ofloxacin + Ketoconazole + Zinc Sulphate",
+   "notification": "S.O. 4664(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Betamethasone + Gentamicin + Tolnaftate + Iodochlorhydroxyquinoline",
+   "notification": "S.O. 4665(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clobetasol + Gentamicin + Tolnaftate + Idochlorhydroxyquinone + Ketoconazole",
+   "notification": "S.O. 4666(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Allantoin + Dimethieone + Urea + Propylene + Glycerin + Liquid paraffin",
+   "notification": "S.O. 4667(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Acriflavine + Thymol + Cetrimide",
+   "notification": "S.O. 4668(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Betamethasone + Neomycin + Tolnaftate + IodoChloro Hydroxy Quinoline + Chlorocresol",
+   "notification": "S.O. 4669(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clobetasol + Neomycin + Miconazole + Clotrimazole",
+   "notification": "S.O. 4670(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketoconazole + Tea Tree Oil + Allantoin + inc Oxide + Aloe Vera + Jojoba oil + Lavander oil + Soap noodles",
+   "notification": "S.O. 4671(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clobetasol + Ofloxacin + Ornidazole +Terbinafine",
+   "notification": "S.O. 4672(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clobetasol + Neomycin +Miconazole +Zinc Sulphate",
+   "notification": "S.O. 4673(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Beclomethasone + Neomycin + Tolnaftate + Iodochlorhydroxyquinoline + Chlorocresol",
+   "notification": "S.O. 4674(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Betamethasone + Gentamycin + Zinc Sulphate +Clotrimazole + Chlorocresol",
+   "notification": "S.O. 4675(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Borax + Boric acid + Naphazoline +Menthol + Camphor + Methyl hydroxy benzoate",
+   "notification": "S.O. 4676(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Bromhexine + Dextromethorphan",
+   "notification": "S.O. 4677(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Chlorpheniramine + Bromhexine",
+   "notification": "S.O. 4678(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Menthol + Anesthetic Ether",
+   "notification": "S.O. 4679(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Chlorpheniramine + Ammonium Chloride + Sodium Citrate +Menthol",
+   "notification": "S.O. 4680(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ergotamine Tartrate + Belladona dry extract + Caffeine + Paracetamol",
+   "notification": "S.O. 4681(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Ambroxol + Phenylephrine + Chlorpheniramine",
+   "notification": "S.O. 4683(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Albuterol + Etofylline + Bromhexine + Menthol",
+   "notification": "S.O. 4685(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Albuterol + Bromhexine + Theophylline",
+   "notification": "S.O. 4686(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Phenylephrine + Levocetirizine + Sodium Citrate",
+   "notification": "S.O. 4688(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Guaifenesin + Diphenhydramine + Bromhexine +Phenylephrine",
+   "notification": "S.O. 4690(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dried Aluminium Hydroxide Gel + Propantheline Bromide +Diazepam",
+   "notification": "S.O. 4691(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Bromhexine +Phenylephrine + Chlorpheniramine + Paracetamol",
+   "notification": "S.O. 4692(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Beclomethasone + Clotrimazole + Gentamicin + Iodo- Chlorhydroxyquinoline",
+   "notification": "S.O. 4693(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Telmisartan + Metformin",
+   "notification": "S.O. 4694(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ammonium Citrate + Vitamin B12 + Folic Acid + Zinc Sulphate",
+   "notification": "S.O. 4695(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levo thyroxine Pyridoxine + Nicotinamide",
+   "notification": "S.O. 4696(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Benfotiamine + Metformin",
+   "notification": "S.O. 4697(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Thyroid + Thiamine + Riboflavin + Pyridoxine + Calcium Pantothenate + Tocopheryl Acetate + Nicotinamide",
+   "notification": "S.O. 4698(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ascorbic Acid + Menadione Sodium Bisulphate + Rutin + Dibasic Calcium Phosphate + Adrenochrome Mono Semi carbazone",
+   "notification": "S.O. 4699(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Phenylephrine + Chlorpheniramine + Paracetamol + Bromhexine + Caffeine",
+   "notification": "S.O. 4700(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clotrimazole +Beclomethasone + Acetic Acid + Sodium Methyl Paraben + Propyl Paraben",
+   "notification": "S.O. 4701(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Levocetrizine",
+   "notification": "S.O. 4702(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gemifloxacin + Ambroxol",
+   "notification": "S.O. 4704(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamin + Ibuprofen",
+   "notification": "S.O. 4705(E)",
+   "notified_on": "2018-09-07",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "5-bromosalicyl-4-chloranilide + Salicylic acid",
+   "notification": "S.O. 180(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Activated charcoal + Fungal diastase + Lactic acid",
+   "notification": "S.O. 181(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Allobarbitone + Phospho-dimethyl-isopropyl-pyrazolone",
+   "notification": "S.O. 182(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Artesunate + Arteether + Artemether",
+   "notification": "S.O. 183(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Atorvastatin + Acetyl Salicylic acid + Caffeine",
+   "notification": "S.O. 184(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlormezanone + Paracetamol+ Diclofenac sodium",
+   "notification": "S.O. 185(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlormezanone +Paracetamol + Ibuprofen",
+   "notification": "S.O. 186(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorzoxazone + Ibuprofen + Paracetamol + Diclofenac + Oxyphenbutazone + Magnesium hydroxide",
+   "notification": "S.O. 187(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ciprofloxacin + Tinidazole + Dicyclomine",
+   "notification": "S.O. 189(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine + Dextromethorphan + Paracetamol",
+   "notification": "S.O. 190(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine +Paracetamol +Phenylisopropyl Pyrazolone",
+   "notification": "S.O. 192(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine + Serratiopeptidase",
+   "notification": "S.O. 193(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ibuprofen + Colchicine",
+   "notification": "S.O. 194(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ibuprofen + Dextropropoxyphene + Paracetamol",
+   "notification": "S.O. 195(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ibuprofen + Paracetamol + Colchicine",
+   "notification": "S.O. 196(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ibuprofen + Paracetamol+ Magnesium trisilicate",
+   "notification": "S.O. 197(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Mebeverine + Alprazolam",
+   "notification": "S.O. 198(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Mecobalamin + Methenamine mandelate",
+   "notification": "S.O. 199(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Norfloxacin +Tinidazole +Dicyclomine",
+   "notification": "S.O. 200(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Norfloxacin+Tinidazole+Loperamide",
+   "notification": "S.O. 201(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ondansetron +Paracetamol",
+   "notification": "S.O. 202(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Alprazolam",
+   "notification": "S.O. 203(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Diclofenac Sodium + Amoxicillin + Cloxacillin + Pantoprazole + Lactic Acid Bacillus + Serratiopeptidase",
+   "notification": "S.O. 204(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Diclofenac sodium + Magnesium Trisilicate + Chlorpheniramine Maleate",
+   "notification": "S.O. 205(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Ketoprofen + Dextropropoxyphene",
+   "notification": "S.O. 206(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ranitidine + Dicyclomine + Clidinium bromide",
+   "notification": "S.O. 207(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ranitidine + Omeprazole",
+   "notification": "S.O. 208(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Acriflavine + Gentian violet + Brilliant green",
+   "notification": "S.O. 209(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Allantoin + Triclosan + Vitamin E + Zinc Oxide",
+   "notification": "S.O. 210(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Allantoin + Vitamin E + Camellia Sinensis",
+   "notification": "S.O. 211(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Atorvastatin + Omega 3 Fatty Acid 250mg",
+   "notification": "S.O. 212(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Atorvastatin + Ubidecarenone",
+   "notification": "S.O. 213(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefixime + Lactobacillus + Clavulanic Acid",
+   "notification": "S.O. 214(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefixime + Ornidazole",
+   "notification": "S.O. 215(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ceftriaxone + Vancomycin",
+   "notification": "S.O. 216(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefuroxime + Ornidazole",
+   "notification": "S.O. 217(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diclofenac + Pitofenone Hydrochloride + Fenpiverinium Bromide + Paracetamol",
+   "notification": "S.O. 218(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine + Paracetamol + Dextropropoxyphene + Chlordiazepoxide",
+   "notification": "S.O. 219(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine + Paracetamol + Dimethylpolysiloxane",
+   "notification": "S.O. 220(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine + Paracetamol+ Simethicone",
+   "notification": "S.O. 221(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Doxycycline + Tinidazole",
+   "notification": "S.O. 222(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Drotaverine + Omeprazole",
+   "notification": "S.O. 223(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Fenpiverinium Bromide + Diclofenac sodium + Pitofenone hydrochloride",
+   "notification": "S.O. 224(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Ascorbic Acid",
+   "notification": "S.O. 225(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Boswellia Serrata",
+   "notification": "S.O. 226(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Calcium Carbonate",
+   "notification": "S.O. 227(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Cetyl Myristate Oleate",
+   "notification": "S.O. 228(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Chondroitin sulphate + Vitamin C+ manganese sulphate",
+   "notification": "S.O. 230(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Chondroitin + Vitamin C + Vitamin E + Manganese",
+   "notification": "S.O. 231(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Chondroitin + Vitamin C",
+   "notification": "S.O. 232(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Chondroitin + Vitamin C + Vitamin E + Manganese sulphate + Sodium borate + Selenium dioxide",
+   "notification": "S.O. 233(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Cholecalciferol + Manganese + Ascorbic acid",
+   "notification": "S.O. 234(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Manganese",
+   "notification": "S.O. 235(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine +Mecobalamin + Dimethyl Sulfone",
+   "notification": "S.O. 236(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Mecobalamin",
+   "notification": "S.O. 237(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Mecobalamin + Milk calcium",
+   "notification": "S.O. 238(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Methyl sulfonyl methane",
+   "notification": "S.O. 239(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Vitamin C + Calcium + Methyl Sulfonyl Methane + Chondroitin + Manganese",
+   "notification": "S.O. 241(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Vitamin C+ Vitamin E + Chondroitin sulphate + Methyl sulfonyl methane + Manganese sulphate",
+   "notification": "S.O. 242(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine sulphate + Chondroitin sulphate + Vitamin E + Manganese",
+   "notification": "S.O. 243(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine + Calcium + Vitamin D3",
+   "notification": "S.O. 244(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ornidazole + Doxycycline",
+   "notification": "S.O. 245(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ornidazole + Fluconazole + Azithromycin",
+   "notification": "S.O. 246(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Propranolol + Hydralazine",
+   "notification": "S.O. 247(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Propranolol + Hydrochlorothiazide + Dihydralazine",
+   "notification": "S.O. 248(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ranitidine + Dicyclomine + Nimesulide",
+   "notification": "S.O. 249(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ranitidine + Dicycloverine + Simethicone",
+   "notification": "S.O. 250(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ranitidine + Drotaverine",
+   "notification": "S.O. 251(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Telmisartan + Ramipril + Hydrochlorothiazide",
+   "notification": "S.O. 252(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ibuprofen + Paracetamol+ Phenylephrine + Chlorpheniramine maleate",
+   "notification": "S.O. 253(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Phenylephrine + Chlorpheniramine maleate + Caffeine",
+   "notification": "S.O. 254(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide + Pitofenone + Fenpiverinium Bromide",
+   "notification": "S.O. 255(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide+ Pseudoephedrine + Cetirizine",
+   "notification": "S.O. 256(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ofloxacin + Diclofenac + Lignocaine",
+   "notification": "S.O. 257(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ondansetron + Omeprazole",
+   "notification": "S.O. 258(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Hydrochlorothiazide + Ramipril +Losartan Potassium",
+   "notification": "S.O. 259(E)",
+   "notified_on": "2019-01-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amoxicillin+ Bromhexine",
+   "notification": "S.O. 2395(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pholcodine+ Promethazine",
+   "notification": "S.O. 2396(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine maleate + Dextromethorphan + Guaiphenesin + Ammonium Chloride + Menthol",
+   "notification": "S.O. 2397(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlopheniramine Maleate + Codeine Syrup",
+   "notification": "S.O. 2398(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ammomium Chloride + Bromhexine + Dextromethorphan",
+   "notification": "S.O. 2399(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Bromhexine + Dextromethorphan + Ammonium Chloride + Mentho",
+   "notification": "S.O. 2400(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride",
+   "notification": "S.O. 2401(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Bromhexine + Phenylephrine + Chlorpheniramine + Guaiphenesin",
+   "notification": "S.O. 2402(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol + Bromhexine",
+   "notification": "S.O. 2403(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine + Codeine Phosphate + Menthol Syrup",
+   "notification": "S.O. 2404(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Phenytoin + Phenobarbitone sodium",
+   "notification": "S.O. 2405(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ammonium Chloride + Sodium Citrate + Chlorpheniramine Maleate + Menthol (100mg + 40mg + 2.5mg + 0.9mg) , (125mg + 55mg + 4mg + 1mg) , (110mg + 46mg + 3mg + 0.9mg) & (130mg + 55mg + 3mg + 0.5mg) per 5ml syrup",
+   "notification": "S.O. 2406(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol + Hydroxyethyltheophylline (Etofylline) + Bromhexine",
+   "notification": "S.O. 2407(E)",
+   "notified_on": "2023-06-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amylase + Protease + Glucoamylase + Pectinase + Alpha Galactosidase + Lactase + Beta-Gluconase + Cellulase + Lipase + Bromelain + Xylanase + Hemicellulase + Malt diastase + Invertase + Papain",
+   "notification": "S.O. 3285(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Antimony Potassium Tartrate + Dried Ferrous Sulphate",
+   "notification": "S.O. 3286(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Benfotiamine + Silymarin + L-Ornithine L-aspartate + Sodium Selenite + Folic acid + Pyridoxine hydrochloride",
+   "notification": "S.O. 3287(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Bismuth Ammonium Citrate + Papain",
+   "notification": "S.O. 3288(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cyproheptadine HCl + Thiamine HCl + Riboflavine + Pyridoxine HCl + Niacinamide",
+   "notification": "S.O. 3289(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cyproheptadine Hydrochloride + Tricholine Citrate + Thiamine Hydrochloride + Riboflavine + Pyridoxine Hydrochloride",
+   "notification": "S.O. 3290(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Rabeprazole Sodium (As enteric coated tablet) + Clidinium Bromide + Dicyclomine HCl + Chlordiazepoxide",
+   "notification": "S.O. 3291(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Fungal Diastase + Papain + Nux vomica Tincture + Cardamom Tincture + Casein Hydrolysed + Alcohol",
+   "notification": "S.O. 3292(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Omeprazole Magnesium + Dicyclomine HCl",
+   "notification": "S.O. 3294(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "S-adenosyl methionine + Metadoxine + Ursodeoxycholicacid BP + L-Methylfolate Calcium eq. to L- Methylfolate + Choline bitartratee + Silymarin + L-ornithine Laspartate + Inositol + Taurine",
+   "notification": "S.O. 3295(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Silymarin + Thiamine Mononitrate + Riboflavin + Pyridoxine HCl + Niacinamide + Calcium pantothenate + Vitamin B12",
+   "notification": "S.O. 3296(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Silymarin + Pyridoxine HCl + Cyanocobalamin + Niacinamide + Folic Acid",
+   "notification": "S.O. 3297(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Silymarin + Vitamin B6 + Vitamin B12 + Niacinamide + Folic acid + Tricholine Citrate",
+   "notification": "S.O. 3298(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sodium Citrate + Citric Acid Monohydrate Flavored with Cardamom Oil, Caraway Oil, Cinnamon Oil, Clove Oil, Ginger Oil + Alcohol",
+   "notification": "S.O. 3299(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sucralfate + Acelofenac",
+   "notification": "S.O. 3300(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sucralfate + Domperidone + Dimethicone",
+   "notification": "S.O. 3301(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sucralfate + Domperidone",
+   "notification": "S.O. 3302(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Tincture Ipecacuanha + Tincture Urgenia + Camphorated Opium Tincture + Aromatic Spirit of Ammonia + Chloroform + Alcohol",
+   "notification": "S.O. 3303(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ursodeoxycholic Acid + Metformin HCl",
+   "notification": "S.O. 3304(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Weak Ginger tincture + Aromatic Spirit of Ammonia + Peppermint Spirit + Chloroform + Sodium Bicarbonate + Compound Cardamom + Alcohol",
+   "notification": "S.O. 3305(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sucralfate + Pantoprazole Sodium + Zinc Gluconate + Light Magnesium Carbonate",
+   "notification": "S.O. 3306(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aloe + Vitamin E Soap",
+   "notification": "S.O. 3307(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Povidone Iodine+ Metronidazole + Aloe",
+   "notification": "S.O. 3308(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Azelaic acid + Tea Tree Oil + Salicylic acid + Allantoin + Zinc oxide + Aloe vera + Jojoba oil + Vitamin E + Soap noodles",
+   "notification": "S.O. 3309(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Azithromycin + Adapalene",
+   "notification": "S.O. 3310(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Calamine + Aloes + Allantoin",
+   "notification": "S.O. 3311(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Calamine + Diphenhydramine Hydrochloride + Aloe + Glycerine + Camphor",
+   "notification": "S.O. 3312(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorphenesin + Zinc oxide + Starch",
+   "notification": "S.O. 3313(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clindamycin Phosphate + Zinc acetate",
+   "notification": "S.O. 3314(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gamma Benzene Hexachloride + Benzocaine",
+   "notification": "S.O. 3315(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine hydrochloride + Diacerein + Menthol + Camphor + Capsaicin",
+   "notification": "S.O. 3316(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Hydroxyquinone 2.0%w/w + Octyl Methoxycinnamate 5.0% w/w + Oxybenzone 30 % w/w",
+   "notification": "S.O. 3317(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketoconazole +Zinc Pyrithione +D-Panthenol +Tea Tree Oil +Aloes",
+   "notification": "S.O. 3318(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketoconazole +Aloe vera+ Vitamin A Acetate",
+   "notification": "S.O. 3319(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketoconazole +Aloes + ZPTO",
+   "notification": "S.O. 3320(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Kojic Acid +Arbutin +Octinoxate +Vitamin E + Mulberry",
+   "notification": "S.O. 3321(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Lornoxicam +capsaicin +menthol+ camphor",
+   "notification": "S.O. 3322(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Lornoxicam + Thiocolchicoside +Oleum Lini +Menthol + Methyl salicylate",
+   "notification": "S.O. 3323(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Menthol + Aloe vera Topical Spray",
+   "notification": "S.O. 3324(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Menthol +Lignocaine HCl +Aloe vera gel +Clotrimazole +Diphenhydramine",
+   "notification": "S.O. 3325(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Miconazole nitrate + Gentamicin + Fluocinolone Acetonide +Zinc Sulphate",
+   "notification": "S.O. 3326(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Miconazole +Tinidazole",
+   "notification": "S.O. 3327(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Minoxidil +Aminexil+ Alcohol",
+   "notification": "S.O. 3328(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Minoxidil +Azelaic acid + saw palmetto",
+   "notification": "S.O. 3329(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Minoxidil +Aminexil",
+   "notification": "S.O. 3330(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Pine Bark extract+ Kojic acid +Sodium Ascorbyl Phosphate",
+   "notification": "S.O. 3331(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Povidone Iodine +Tinidazole +Zinc sulphate",
+   "notification": "S.O. 3332(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Povidone Iodine + Ornidazole + Dexpanthenol",
+   "notification": "S.O. 3333(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salicyclic acid +Aloe vera+ Allantoin +D-Panthenol",
+   "notification": "S.O. 3334(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Silver sulphadiazine +Chlorhexidine Gluconate solution +Allantoin + Aloe vera gel +Vitamin E acetate",
+   "notification": "S.O. 3335(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sodium salicylate + Zinc gluconate + Pyridoxine HCl",
+   "notification": "S.O. 3336(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Tetracycline + Colistin Sulphate",
+   "notification": "S.O. 3337(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clomiphene +Ubidecarenone",
+   "notification": "S.O. 3338(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Combikit of Clomiphene Citrate + Estradiol Valerate",
+   "notification": "S.O. 3339(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Flavoxate HCl +Ofloxacin",
+   "notification": "S.O. 3340(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Clomiphene Citrate +N-Acetylcysteine",
+   "notification": "S.O. 3341(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Primerose Oil +Cod liver oil",
+   "notification": "S.O. 3342(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sildenafil Citrate +Papaverine +L-Arginine",
+   "notification": "S.O. 3343(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Tranexamic acid +Mefenamic acid + Vitamin K1",
+   "notification": "S.O. 3344(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Divalproex Sodium +Oxcarbazepine",
+   "notification": "S.O. 3345(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Divalproex Sodium + Levetiracitam",
+   "notification": "S.O. 3346(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ergotamine tartrate +Caffeine + Paracetamol +Prochlorperazine maleate",
+   "notification": "S.O. 3347(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Piracetam + Ginkgo biloba extracts + Vinpocetin",
+   "notification": "S.O. 3348(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ginkgo biloba + methylcobalamin",
+   "notification": "S.O. 3349(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ginkgo biloba + methylcobalamin + Alpha lipoic acid +Pyridoxine HCl",
+   "notification": "S.O. 3350(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ginseng Extract +Dried extract of Ginkgo Biloba",
+   "notification": "S.O. 3351(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Meclizine HCl+ Paracetamol + Caffeine",
+   "notification": "S.O. 3352(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Nicergoline + Vinpocetine",
+   "notification": "S.O. 3353(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gamma Linolenic Acid + Methylcobalamin",
+   "notification": "S.O. 3354(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Beclomethasone Dipropionate + Neomycin Sulphate + Clotrimazole + Lignocaine HCl",
+   "notification": "S.O. 3355(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Boric acid+ Phenylephrine HCl + Naphazoline Nitrate + Menthol + Camphor",
+   "notification": "S.O. 3356(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Chlorpheniramine Maleate + Zinc Sulphate + Hydroxy Propyl Methyl Cellulose",
+   "notification": "S.O. 3357(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine Maleate + Naphazoline HCl + Zinc Sulphate + Sodium Chloride + Hydroxy Propyl Methyl Cellulose",
+   "notification": "S.O. 3358(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine Maleate + Naphazoline HCl + Hydroxy Propyl Methyl Cellulose",
+   "notification": "S.O. 3359(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine Maleate + Sodium Chloride + Boric Acid + Tetrahydrozoline HCl",
+   "notification": "S.O. 3360(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine Maleate + Phenylephrine HCl + Antipyrine",
+   "notification": "S.O. 3361(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketorolac Tromethamine + Chlorpheniramine Maleate + Phenylephrine HCl + Hydroxy Propyl Methyl Cellulose",
+   "notification": "S.O. 3362(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ketorolac Tromethamine + Flurometholone",
+   "notification": "S.O. 3363(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Zinc Sulphate + Boric Acid + Sodium Chloride+ Chlorpheniramine Maleate",
+   "notification": "S.O. 3364(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Boric Acid + Borax + Menthol + Camphor",
+   "notification": "S.O. 3365(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Chlorpheniramine Maleate +Boric Acid + Sodium Chloride + Zinc Sulphate",
+   "notification": "S.O. 3366(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Chlorpheniramine Maleate +Boric Acid",
+   "notification": "S.O. 3367(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Chlorpheniramine Maleate + Methyl Cellulose",
+   "notification": "S.O. 3368(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Hydroxy Methyl Cellulose + Boric Acid + Menthol + Camphor",
+   "notification": "S.O. 3369(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Boric Acid+Menthol+Camphor +Methyl Cellulose + Chlorpheniramine Maleate + Zinc Sulphate + Sodium Chloride",
+   "notification": "S.O. 3370(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Phenylephrine HCl+ HPMC + Chlorpheniramine Maleate + Menthol+ Camphor",
+   "notification": "S.O. 3371(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Chlorpheniramine Maleate + Boric Acid + Sodium Chloride + Zinc Sulphate + Menthol + Camphor",
+   "notification": "S.O. 3372(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Chlorpheniramine Maleate + Boric Acid +Zinc Sulphate",
+   "notification": "S.O. 3373(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Azelastine HCl+ Sodium Carboxy Methyl Cellulose + Menthol + Camphor + Stabilized Oxychlorocomplex",
+   "notification": "S.O. 3374(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Sodium Carboxy Methyl Cellulose + Menthol + Camphor + Stabilized Oxychloro complex",
+   "notification": "S.O. 3375(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline Nitrate + Chlorpheniramine Maleate + Phenylephrine HCl + Hydroxy Methyl Cellulose + Boric Acid+ Menthol+ Camphor",
+   "notification": "S.O. 3376(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline Nitrate + Chlorpheniramine Maleate + Zinc Sulphate + Boric Acid + Sodium Chloride",
+   "notification": "S.O. 3377(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Norfloxacin + Tinidazole (with Betacyclodextrin) Eye ointment",
+   "notification": "S.O. 3378(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ofloxacin + Beclomethasone Dipropionate + Lignocaine HCl",
+   "notification": "S.O. 3379(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Naphazoline HCl + Chlorpheniramine Maleate + Phenylephrine HCl + Menthol + Camphor",
+   "notification": "S.O. 3380(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Phenylephrine HCl + Naphazoline HCl +Menthol+ Camphor + Hydroxy Propyl Methyl Cellulose",
+   "notification": "S.O. 3381(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Phenylephrine HCl + Naphazoline HCl + Menthol + Camphor",
+   "notification": "S.O. 3382(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sulphacetamide Sodium + Zinc Sulphate + Chlorpheniramine Maleate + Boric acid + Sodium Chloride",
+   "notification": "S.O. 3383(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Zinc Sulphate + Boric acid + Naphazoline HCl + Sodium Chloride + Phenyl Ethyl Alcohol",
+   "notification": "S.O. 3384(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine HCl + Paracetamol + Phenylephrine HCl",
+   "notification": "S.O. 3385(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine HCl + Phenylephrine HCl",
+   "notification": "S.O. 3386(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine + Phenylephrine HCl",
+   "notification": "S.O. 3387(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine + Phenylephrine HCl + Paracetamol",
+   "notification": "S.O. 3388(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Phenylephrine HCl + Paracetamol + Levocetirizine HCl + Menthol",
+   "notification": "S.O. 3389(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine HCl + Ambroxol HCl + Paracetamol",
+   "notification": "S.O. 3390(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Levocetirizine HCl + Ambroxol HCl + Phenylephrine HCl",
+   "notification": "S.O. 3391(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diethylcarbamazine Citrate + Chlorpheniramine maleate",
+   "notification": "S.O. 3392(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diethylcarbamazine Citrate + Levocetirizine HCl",
+   "notification": "S.O. 3393(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ambroxol HCl + Phenylephrine HCl + Guaiphenesin",
+   "notification": "S.O. 3394(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Bromhexine HCl + Phenylephrine HCl",
+   "notification": "S.O. 3395(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Etofylline + Theophylline anhydrous eq. to Theophylline hydrate + Ambroxol HCl",
+   "notification": "S.O. 3396(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Etofylline + Theophylline anhydrous eq. to Theophylline hydrate+ Montelukast",
+   "notification": "S.O. 3397(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ambroxol HCl + Terbutaline Sulphate + Ammonium Chloride + Guaiphenesin + Menthol",
+   "notification": "S.O. 3398(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Ambroxol HCl + Salbutamol Sulphate + Ammonium Chloride + Guaiphenesin + Menthol",
+   "notification": "S.O. 3399(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetirizine HCl + Terbutaline Sulphate + Ambroxol HCl + Guaiphenesin",
+   "notification": "S.O. 3400(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dextromethorphan Hydrobromide + Chlorpheniramine Maleate + Ammonium Chloride + Sodium Citrate + Menthol",
+   "notification": "S.O. 3401(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Salbutamol Sulphate + Bromhexine HCl + Guaiphenesin + Ammonium Chloride + Menthol",
+   "notification": "S.O. 3402(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Terbutaline Sulphate + Bromhexine HCl + Chlorpheniramine Maleate",
+   "notification": "S.O. 3403(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Chlorpheniramine Maleate + P.G Sulphonate + Ammonium Chloride + Sodium Citrate + Menthol",
+   "notification": "S.O. 3404(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aminophylline + Ammonium Chloride + Sodium Citrate",
+   "notification": "S.O. 3405(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Chlorpheniramine Maleate + Phenyl Propanolamine",
+   "notification": "S.O. 3406(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Trithioparamethoxyphenyl Propene + Chlorpheniramine Maleate",
+   "notification": "S.O. 3407(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Adenosine triphosphate diphosphate + Magnesium Orotate",
+   "notification": "S.O. 3410(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amoxicillin Trihydrate + Dicloxacillin Sodium + Lactobacillus",
+   "notification": "S.O. 3411(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Camylofin Dihydrochloride 25 mg + Paracetamol 300mg",
+   "notification": "S.O. 3412(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefixime+ Acetyl Cysteine",
+   "notification": "S.O. 3413(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cephalexin Monohydrate + Serratiopeptidase",
+   "notification": "S.O. 3414(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetyl Myristoleate + glucosamine Sulphate Potassium +Methyl Sulfonyl methane",
+   "notification": "S.O. 3415(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diacerin IP + Glucosamine Sulphate Potassium Chloride USP + MSM (Methylsulphonyl Methane) + Cetyl Myristoleate",
+   "notification": "S.O. 3416(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol+ Diclofenac Potassium + Caffeine Anhydrous",
+   "notification": "S.O. 3417(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Doxycycline + Ornidazole + Bromelain + Lactobacillus Rhamnosus + Lactobacillus Reuteri RC",
+   "notification": "S.O. 3419(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Doxycycline HCl + Betacyclodextrin + Serratiopeptidase",
+   "notification": "S.O. 3420(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Erythromycin stearate eq.to Erythromycin + Lactic acid Bacillus",
+   "notification": "S.O. 3421(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Etodolac + Paracetamol +Serratiopeptidase",
+   "notification": "S.O. 3422(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Flupirtine Maleate 400 mg + Paracetamol 325 mg tablet",
+   "notification": "S.O. 3423(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine sulphate potassium chloride 410 mg + Chondroitin Sulphate 100 mg",
+   "notification": "S.O. 3424(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine sulphate potassium chloride+ Methyl Sulphonyl Methane (MSM) + Sodium Borate + Copper Sulphate pentahydrate+ Manganese Sulphate + Vitamin D3",
+   "notification": "S.O. 3425(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine Sulphate + Sodium chloride+ Manganese +Boron + Zinc + Copper",
+   "notification": "S.O. 3426(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine sulphate + Chondroitin sulphate + Methylsulfonylmethane +Vitamin D3 + Vitamin E + Vitamin C + Selenium +Elemental Zinc +Elemental Manganese + Elemental Chromium + Elemental Copper +Elemental Boron",
+   "notification": "S.O. 3427(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine sulphate + Methyl sufonyl methane + manganese sulphate +Vit E acetate +calcium Carbonate",
+   "notification": "S.O. 3428(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine Sulphate + Vitamin E acetate + Calcium Pantothenate + Vitamin D3",
+   "notification": "S.O. 3429(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine Sulphate Potassium chloride + Calcium Carbonate from an organic source (oyster shell) eq. to elemental calcium + Vitamin D3",
+   "notification": "S.O. 3430(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cetyl Myristoleate + Glucosamine Sulphate Potassium chloride + Methyl sulfonyl methane",
+   "notification": "S.O. 3431(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine Sulphate Potassium chloride + Methyl sulfonyl methane +Calcium carbonate +Vitamin E+ Manganese",
+   "notification": "S.O. 3432(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine Sulphate Potassium chloride + Calcium carbonate + Methyl sulfonyl methane +Vit D3",
+   "notification": "S.O. 3433(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Glucosamine Sulphate Potassium + Methyl sulphate Sodium+ Sulphonyl Methane +Chondroitin Sulphate Sodium+ Calcium Carbonate +Vitamin D3+Sodium Borate+ Cupric Oxide+ Colloidal Silicon Dioxide + Manganese Chloride",
+   "notification": "S.O. 3434(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Methocarbamol + Diclofenac Sodium Injection",
+   "notification": "S.O. 3435(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Pentazocin",
+   "notification": "S.O. 3436(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sucralfate +Domperidone+ Simethicone",
+   "notification": "S.O. 3437(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Sulfaquinoxaline +Diaveridine HCl+ Vitamin K",
+   "notification": "S.O. 3438(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Tramadol HCl +Dicyclomine HCl + Domperidone",
+   "notification": "S.O. 3439(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Tramadol HCl +Paracetamol +Caffeine +Taurine",
+   "notification": "S.O. 3440(E)",
+   "notified_on": "2024-08-02",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "S(+) Etodolac + Paracetamol",
+   "notification": "S.O. 3284(E)",
+   "notified_on": "2024-08-12",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Acetyl Salicylic acid + Ethoheptazine",
+   "notification": "S.O. 3068(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aloe vera + Jojoba oil + Wheat germ oil + Tea tree oil",
+   "notification": "S.O. 3069(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amoxicillin + Serratiopeptidase+ Lactobacillus Sporogenes",
+   "notification": "S.O. 3070(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine + Paracetamol + Clidinium Bromide + Chlordiazepoxide",
+   "notification": "S.O. 3071(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amoxicillin + Serratiopeptidase",
+   "notification": "S.O. 3072(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aloe Extract + Allantoin + Alphatocopherol Acetate + D-Penthenol + Vitamin A",
+   "notification": "S.O. 3073(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aloe Extract + Vitamin E + Dimethicone + Glycerine",
+   "notification": "S.O. 3074(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aloe Vera + Jojoba Oil + Vitamin E",
+   "notification": "S.O. 3075(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aloe vera + Orange oil",
+   "notification": "S.O. 3076(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Aloe vera + Vitamin E + Herbal",
+   "notification": "S.O. 3077(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Dicyclomine + Paracetamol + Clidinium Bromide",
+   "notification": "S.O. 3078(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Paracetamol + Lignocaine",
+   "notification": "S.O. 3079(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Gliclazide + Chromium Picolinate",
+   "notification": "S.O. 3080(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Amoxicillin + Cloxacillin + Lactic acid bacillus + Serratiopeptidase",
+   "notification": "S.O. 3081(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefadroxyl + Probenecid",
+   "notification": "S.O. 3082(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  },
+  {
+   "combination": "Cefuroxime + Serratiopeptidase",
+   "notification": "S.O. 3083(E)",
+   "notified_on": "2026-06-11",
+   "source_url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/"
+  }
+ ]
+}

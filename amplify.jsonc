@@ -1,0 +1,13 @@
+{
+  "name": "batch-check",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint build/server.mjs --route /api --static-dir dist",
+    "output_directory": ".amplify"
+  },
+  "backend": {}
+}
