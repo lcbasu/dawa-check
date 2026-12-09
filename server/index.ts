@@ -9,7 +9,7 @@ import { readLabel } from './label.js'
 import { speak } from './speak.js'
 import { LANG_CODES } from '../shared/langs.js'
 import { allow } from './limits.js'
-import { sync } from './cdsco.js'
+import { importRaw, sync } from './cdsco.js'
 import { loadBannedFdc } from './fdc.js'
 import { speechText } from './speech.js'
 
@@ -125,6 +125,20 @@ app.post('/admin/sync', async (c) => {
   const to = c.req.query('to') ?? `${now.getUTCFullYear()}-${now.getUTCMonth() + 1}`
   if (!/^\d{4}-\d{1,2}$/.test(from) || !/^\d{4}-\d{1,2}$/.test(to)) return c.json({ error: 'bad_range' }, 400)
   return c.json(await sync(from, to))
+})
+
+// CDSCO refuses connections from outside India, so a deployment hosted elsewhere can't pull.
+// An operator on an Indian network fetches the same public JSON and pushes the raw rows here.
+const ImportBody = z.object({
+  kind: z.enum(['nsq', 'spurious']),
+  rows: z.array(z.record(z.string(), z.union([z.string(), z.null()]))).max(2000),
+})
+
+app.post('/admin/import', bodyLimit({ maxSize: 4 * 1024 * 1024 }), async (c) => {
+  if (!authorized(c.req.header('authorization'))) return c.json({ error: 'unauthorized' }, 401)
+  const parsed = ImportBody.safeParse(await c.req.json().catch(() => null))
+  if (!parsed.success) return c.json({ error: 'bad_request' }, 400)
+  return c.json(await importRaw(parsed.data.kind, parsed.data.rows))
 })
 
 app.post('/admin/load-fdc', async (c) => {

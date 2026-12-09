@@ -1,4 +1,6 @@
 # Pull the newest CDSCO alerts into the deployed app every week (CDSCO publishes monthly, on no fixed day).
+# CDSCO refuses connections from outside India: this only works when the app is hosted in India.
+# For a deployment elsewhere, run scripts/push-alerts.ts from an Indian network instead (see README).
 # Set two repository secrets: DAWA_CHECK_URL (your deployed URL) and SYNC_TOKEN.
 name: Sync CDSCO alerts
 on:

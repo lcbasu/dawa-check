@@ -70,7 +70,7 @@ flowchart TB
     subgraph OPS["Setup, once, from your machine"]
         S1["1. scripts/setup-aws.sh<br/>IAM roles, app, secrets.<br/>Account read from your credentials."]
         S2["2. aws amplifygen3 deploy<br/>migrations + build"]
-        S3["3. scripts/backfill.sh<br/>CDSCO alerts since 2019"]
+        S3["3. scripts/backfill.sh, from India<br/>fetches CDSCO alerts since 2019,<br/>pushes them to the app"]
         S1 --> S2 --> S3
     end
 
@@ -89,14 +89,15 @@ flowchart TB
     BED["Amazon Bedrock<br/>Nova 2 Lite"]
     POL["Amazon Polly<br/>voice Kajal"]
     CDSCO["CDSCO public data<br/>NSQ and spurious alerts · banned FDCs"]
-    ACT["GitHub Action, weekly<br/>POST /api/admin/sync"]
+    MONTHLY["Each month, from India<br/>scripts/push-alerts.ts"]
 
-    S3 -->|POST /api/admin/sync| AMP
+    CDSCO -->|public JSON| S3
+    S3 -->|POST /api/admin/import| AMP
     PHONE -->|HTTPS| WAF
     API -->|label photo| BED
     API -->|verdict sentence| POL
-    API -->|fetch new alerts| CDSCO
-    ACT --> WAF
+    CDSCO -->|public JSON| MONTHLY
+    MONTHLY -->|POST /api/admin/import| WAF
 ```
 
 - **Data stays server-side.** Every table has row level security on and no grants, so the browser-facing Data API serves nothing. Only the server reads the database.
@@ -133,7 +134,13 @@ aws amplifygen3 deploy                                                     # pri
 SYNC_TOKEN=... ./scripts/backfill.sh https://<your-url>
 ```
 
-For weekly refreshes, add repository secrets `DAWA_CHECK_URL` and `SYNC_TOKEN`, and the variable `SYNC_ENABLED=true`.
+**Keeping the data fresh.** CDSCO's servers refuse connections from outside India, so a deployment in `us-east-1` can't pull the list itself, and neither can GitHub's hosted runners. Push each new month from a machine on an Indian network:
+
+```bash
+SYNC_TOKEN=... npx tsx scripts/push-alerts.ts https://<your-url> 2026-11 2026-12
+```
+
+The server still owns all parsing and matching; the script only carries CDSCO's public JSON across. If you host in a region inside India, or run the [weekly workflow](.github/workflows/monthly-sync.yml) on a self-hosted runner in India, `POST /api/admin/sync` lets the app pull directly.
 
 **Cost.** Hosting and the database run on the Amplify Gen 3 free plan. Each label read is one Nova 2 Lite call with a ~1600px image; each spoken result is one Polly neural request (~150 characters, cached). The daily caps in `server/limits.ts` bound the worst case; change them with `LIMIT_*` variables.
 

@@ -7,7 +7,7 @@ import { batchKey, batchSkeleton, manufacturerKey, reportMonth } from './normali
 const BASE = 'https://cdscoonline.gov.in/CDSCO'
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 
-type Raw = Record<string, string | null | undefined>
+export type Raw = Record<string, string | null | undefined>
 export type Kind = 'nsq' | 'spurious'
 
 export interface AlertRow {
@@ -106,6 +106,12 @@ export function monthRange(from: string, to: string): [number, number][] {
 }
 
 /** Pull every month in range for both lists and store new rows. Polite: one request at a time. */
+/** Store raw CDSCO rows that an operator fetched elsewhere (see scripts/backfill.sh). Normalisation stays here. */
+export async function importRaw(kind: Kind, raw: Raw[]) {
+  const rows = raw.map((r) => toRow(kind, r)).filter((r): r is AlertRow => r !== null)
+  return { seen: raw.length, added: await upsert(rows) }
+}
+
 export async function sync(from: string, to: string) {
   const run = await query<{ id: number }>('insert into public.sync_runs default values returning id')
   const runId = run.rows[0].id
@@ -121,7 +127,8 @@ export async function sync(from: string, to: string) {
         seen += raw.length
         added += await upsert(rows)
       } catch (err) {
-        errors.push((err as Error).message)
+        const e = err as Error & { cause?: { code?: string; message?: string } }
+        errors.push(`${kind} ${y}-${m}: ${e.message}${e.cause ? ` (${e.cause.code ?? e.cause.message})` : ''}`)
       }
       await new Promise((r) => setTimeout(r, 300))
     }
