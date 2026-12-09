@@ -7,6 +7,8 @@ import { query } from './db.js'
 const LIMITS = {
   read_label: { perCaller: Number(process.env.LIMIT_READS_PER_CALLER ?? 25), global: Number(process.env.LIMIT_READS_PER_DAY ?? 1500) },
   speak: { perCaller: Number(process.env.LIMIT_SPEAK_PER_CALLER ?? 60), global: Number(process.env.LIMIT_SPEAK_PER_DAY ?? 4000) },
+  watch: { perCaller: 50, global: 20000 },
+  push_test: { perCaller: 5, global: 2000 },
 } as const
 
 export type Action = keyof typeof LIMITS

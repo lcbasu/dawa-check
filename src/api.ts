@@ -39,6 +39,22 @@ export interface Label {
   unreadable: string[]
 }
 
+export interface CabinetItemResult {
+  id: string
+  verdict: Verdict | 'no_batch'
+  hits: Hit[]
+  banned: CheckResult['combination']['banned']
+  expiry: { month: string | null; status: 'expired' | 'soon' | 'ok' | 'unknown' }
+  salts: string[]
+}
+
+export interface CabinetResult {
+  items: CabinetItemResult[]
+  shared: { salt: string; ids: string[] }[]
+  summary: { total: number; failed: number; check: number; expired: number; soon: number; banned: number; shared: number }
+  data: CheckResult['data']
+}
+
 export interface Stats {
   alerts: number
   nsq: number
@@ -77,7 +93,14 @@ export const api = {
   recent: () => call<Hit[]>('/recent'),
   check: (body: { batch: string; manufacturer?: string; product?: string; salts?: string[] }) =>
     call<CheckResult>('/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
-  readLabel: (blob: Blob) => call<Label>('/read-label', { method: 'POST', headers: { 'content-type': blob.type }, body: blob }),
+  readLabels: (blob: Blob) => call<{ items: Label[] }>('/read-label', { method: 'POST', headers: { 'content-type': blob.type }, body: blob }),
+  cabinet: (items: { id: string; batch?: string; manufacturer?: string; product?: string; salts?: string[]; expiry?: string }[]) =>
+    call<CabinetResult>('/cabinet/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) }),
+  pushKey: () => call<{ key: string | null }>('/push/key'),
+  watch: (body: { subscription: PushSubscriptionJSON; lang: string; items: { batch: string; manufacturer?: string; label?: string }[] }) =>
+    call<{ watching: number }>('/watch', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+  unwatch: (endpoint: string) => call<{ ok: boolean }>('/watch/remove', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint }) }),
+  watchTest: (endpoint: string) => call<{ sent: boolean; reason?: string }>('/watch/test', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint }) }),
   speak: async (body: Record<string, unknown>) => {
     const res = await fetch('/api/speak', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
     if (!res.ok) throw new ApiError((await res.json().catch(() => ({}))).message ?? 'error', res.status)
@@ -85,10 +108,10 @@ export const api = {
   },
 }
 
-/** Shrink a phone photo to at most 1600px on the long side, as JPEG: faster upload, cheaper read, same legibility. */
+/** Shrink a phone photo to at most 2000px on the long side, as JPEG: faster upload, cheaper read, same legibility. */
 export async function shrink(file: File): Promise<Blob> {
   const bmp = await createImageBitmap(file)
-  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height))
+  const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height)) // several strips in one photo need a little more resolution
   const w = Math.round(bmp.width * scale)
   const h = Math.round(bmp.height * scale)
   const canvas = document.createElement('canvas')

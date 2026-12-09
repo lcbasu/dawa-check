@@ -64,6 +64,14 @@ for ENV in preview production; do
   $AWS amplifygen3 var set BEDROCK_MODEL_ID "$MODEL" -e "$ENV" >/dev/null
   # Secrets are random, generated here, and never printed or written to disk.
   openssl rand -hex 32 | tr -d '\n' | $AWS amplifygen3 var set RATE_LIMIT_SALT --secret -e "$ENV" >/dev/null
+  # Web Push (VAPID) keys for medicine alerts. The public half is served to browsers; the private half is a secret.
+  # Made once: new keys would silently cut off every phone already subscribed.
+  if ! $AWS amplifygen3 var list -e "$ENV" 2>/dev/null | grep -q '^VAPID_PUBLIC_KEY='; then
+    VAPID_JSON="$(npx --yes web-push@3 generate-vapid-keys --json)"
+    $AWS amplifygen3 var set VAPID_PUBLIC_KEY "$(node -pe 'JSON.parse(process.argv[1]).publicKey' "$VAPID_JSON")" -e "$ENV" >/dev/null
+    node -pe 'JSON.parse(process.argv[1]).privateKey' "$VAPID_JSON" | tr -d '\n' | $AWS amplifygen3 var set VAPID_PRIVATE_KEY --secret -e "$ENV" >/dev/null
+    unset VAPID_JSON
+  fi
   echo "✓ environment $ENV"
 done
 

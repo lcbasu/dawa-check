@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { batchKey, batchSkeleton, manufacturerKey, reportMonth, saltKey, saltName } from '../normalize.js'
+import { batchKey, batchSkeleton, expiryMonth, expiryStatus, manufacturerKey, reportMonth, saltKey, saltName } from '../normalize.js'
 import { toRow } from '../cdsco.js'
 import { speechText } from '../speech.js'
 
@@ -64,5 +64,26 @@ describe('speech', () => {
     const t = speechText({ lang: 'en', verdict: 'flagged', banned: false, product: 'Syrup <b>', batch: 'AB-12', month: '2026-10' })
     expect(t).toContain('A B 1 2')
     expect(t).not.toContain('<')
+  })
+})
+
+describe('expiry', () => {
+  it('reads the formats printed on Indian packs', () => {
+    expect(expiryMonth('04/2028')).toBe('2028-04')
+    expect(expiryMonth('4/28')).toBe('2028-04')
+    expect(expiryMonth('APR-2028')).toBe('2028-04')
+    expect(expiryMonth('Apr.28')).toBe('2028-04')
+    expect(expiryMonth('Exp. 11 2027')).toBe('2027-11')
+    expect(expiryMonth('EXP: OCT 2026')).toBe('2026-10')
+    expect(expiryMonth('15/03/2027')).toBe('2027-03')
+    expect(expiryMonth('13/2027')).toBeNull()
+    expect(expiryMonth('soon')).toBeNull()
+  })
+  it('expires at the end of the printed month', () => {
+    const d = new Date(Date.UTC(2026, 11, 9)) // 9 Dec 2026
+    expect(expiryStatus('2026-11', d)).toBe('expired')
+    expect(expiryStatus('2026-12', d)).toBe('soon')
+    expect(expiryStatus('2027-01', d)).toBe('ok')
+    expect(expiryStatus(null, d)).toBe('unknown')
   })
 })

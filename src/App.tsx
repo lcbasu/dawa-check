@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { api, ApiError, shrink, type CheckResult, type Hit, type Label, type Stats } from './api'
+import { api, ApiError, shrink, type CheckResult, type Hit, type Stats } from './api'
+import { cabinet, fromLabel, newId, useCabinet, type CabItem } from './store'
+import { CabinetView, Review, WatchSection } from './Cabinet'
 import { fill, T, type Dict, type Lang } from './i18n'
+import { CameraIcon, Flourish, Sun, Listen, Mark, SectionHead, Wave, company, fmtDay, fmtMonth, fmtMonthLong, num, type Tone } from './ui'
 import './App.css'
 
 type Step =
   | { name: 'home' }
   | { name: 'reading'; photo: string }
-  | { name: 'confirm'; photo?: string; label?: Label }
+  | { name: 'review'; photo?: string; items: CabItem[] }
+  | { name: 'cabinet' }
   | { name: 'result'; form: Form; result: CheckResult }
 
 interface Form {
@@ -14,7 +18,6 @@ interface Form {
   manufacturer: string
   salts: string
 }
-type Tone = 'bad' | 'warn' | 'good'
 
 const SOURCE_NSQ = 'https://cdsco.gov.in/opencms/opencms/en/Notifications/nsq-drugs/'
 const SOURCE_FDC = 'https://cdsco.gov.in/opencms/opencms/en/Drugs/FDC/'
@@ -35,20 +38,6 @@ const OTHER_ANSWERS: { b: string; note: 'exLook' | 'exClear' }[] = [
   { b: 'KT24117B', note: 'exClear' },
 ]
 
-const locale = (lang: Lang) => (lang === 'hi' ? 'hi-IN' : 'en-IN')
-const num = (n: number, lang: Lang) => n.toLocaleString(locale(lang))
-const fmtMonth = (m: string | undefined, lang: Lang) => {
-  if (!m) return ''
-  const [y, mo] = m.split('-').map(Number)
-  return new Date(Date.UTC(y, mo - 1, 1)).toLocaleString(locale(lang), { month: 'short', year: 'numeric', timeZone: 'UTC' })
-}
-const fmtMonthLong = (m: string, lang: Lang) => {
-  const [y, mo] = m.split('-').map(Number)
-  return new Date(Date.UTC(y, mo - 1, 1)).toLocaleString(locale(lang), { month: 'long', year: 'numeric', timeZone: 'UTC' })
-}
-const fmtDay = (d: string, lang: Lang) =>
-  new Date(`${d}T00:00:00Z`).toLocaleDateString(locale(lang), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-const company = (s: string) => s.split(/,|\(|;/)[0].trim()
 
 /** The test a batch failed, in two or three words, from CDSCO's long sentence. */
 function failedOn(reason: string | null): string {
@@ -80,7 +69,8 @@ const initialLang = (): Lang => {
 export default function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
   const t = T[lang] as Dict
-  const [step, setStep] = useState<Step>({ name: 'home' })
+  const [step, setStep] = useState<Step>(() => (location.hash === '#cabinet' ? { name: 'cabinet' } : { name: 'home' }))
+  const saved = useCabinet()
   const [stats, setStats] = useState<Stats | null>(null)
   const [recent, setRecent] = useState<Hit[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -99,6 +89,17 @@ export default function App() {
 
   useEffect(() => { window.scrollTo({ top: 0 }) }, [step.name])
 
+  // The cabinet has its own address, so a notification can open it directly.
+  useEffect(() => {
+    const want = step.name === 'cabinet' ? '#cabinet' : ''
+    if (location.hash !== want && !(want === '' && location.hash !== '#cabinet')) history.replaceState(null, '', want || location.pathname)
+  }, [step.name])
+  useEffect(() => {
+    const onHash = () => { if (location.hash === '#cabinet') setStep({ name: 'cabinet' }) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
   const fail = (e: unknown) => {
     if (e instanceof ApiError) setError(e.status === 0 ? t.offline : e.message === 'error' ? t.errorGeneric : e.message)
     else setError(t.errorGeneric)
@@ -110,10 +111,11 @@ export default function App() {
     const photo = URL.createObjectURL(file)
     setStep({ name: 'reading', photo })
     try {
-      setStep({ name: 'confirm', photo, label: await api.readLabel(await shrink(file)) })
+      const { items } = await api.readLabels(await shrink(file))
+      setStep({ name: 'review', photo, items: items.map(fromLabel) })
     } catch (e) {
       fail(e)
-      setStep({ name: 'confirm', photo })
+      setStep({ name: 'review', photo, items: [] })
     }
   }
 
@@ -132,6 +134,11 @@ export default function App() {
   }
 
   const home = () => { setError(null); setStep({ name: 'home' }) }
+  const openCabinet = () => { setError(null); setStep({ name: 'cabinet' }) }
+  const typeOne = () => {
+    setStep({ name: 'home' })
+    setTimeout(() => document.getElementById('batch')?.focus(), 60)
+  }
   const scan = () => fileRef.current?.click()
   const onHome = step.name === 'home'
 
@@ -149,6 +156,11 @@ export default function App() {
               <a href="#sources">{t.navSources}</a>
             </nav>
           )}
+          {saved.length > 0 && step.name !== 'cabinet' && (
+            <button className="nav-cab" onClick={openCabinet}>
+              {t.navCabinet} <span className="count">{saved.length}</span>
+            </button>
+          )}
           <div className="langs" role="group" aria-label="Language">
             <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">EN</button>
             <button aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} lang="hi">हिं</button>
@@ -165,11 +177,12 @@ export default function App() {
 
       {onHome && (
         <main>
-          <Hero t={t} onCheck={(batch) => check({ batch, manufacturer: '', salts: '' })} onScan={scan} />
+          <Hero t={t} lang={lang} onCheck={(batch) => check({ batch, manufacturer: '', salts: '' })} onScan={scan} />
           {stats && stats.by_year.length > 1 && <Ticker t={t} lang={lang} stats={stats} />}
           {stats && stats.by_year.length > 1 && <Proof t={t} lang={lang} stats={stats} />}
           {recent.length > 0 && <List t={t} lang={lang} rows={recent} />}
           <Verdicts t={t} />
+          <WatchSection t={t} lang={lang} />
           <How t={t} />
           <Credits t={t} />
         </main>
@@ -183,15 +196,28 @@ export default function App() {
         </main>
       )}
 
-      {step.name === 'confirm' && (
+      {step.name === 'review' && (
         <main className="flow">
-          <Confirm t={t} photo={step.photo} label={step.label} onRetake={scan} onSubmit={check} />
+          <Review
+            key={step.photo}
+            t={t}
+            photo={step.photo}
+            initial={step.items}
+            onRetake={scan}
+            onSave={(items) => { cabinet.add(items); openCabinet() }}
+          />
+        </main>
+      )}
+
+      {step.name === 'cabinet' && (
+        <main className="flow wide">
+          <CabinetView t={t} lang={lang} onScan={scan} onType={typeOne} />
         </main>
       )}
 
       {step.name === 'result' && (
         <main className="flow">
-          <Result t={t} lang={lang} form={step.form} result={step.result} onAgain={home} />
+          <Result t={t} lang={lang} form={step.form} result={step.result} onAgain={home} onOpenCabinet={openCabinet} />
         </main>
       )}
 
@@ -219,24 +245,8 @@ export default function App() {
   )
 }
 
-/** The verdict mark: one filled circle, one glyph. Used for the brand, every verdict and the hero card. */
-function Mark({ tone, size = 40 }: { tone: Tone; size?: number }) {
-  return (
-    <svg className={`mark ${tone}`} viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
-      <circle cx="20" cy="20" r="20" fill="currentColor" />
-      {tone === 'good' && <path d="M12.5 20.5l5 5L28 15" stroke="#fff" strokeWidth="3.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
-      {tone === 'bad' && (
-        <>
-          <path d="M20 10.5v12" stroke="#fff" strokeWidth="3.8" strokeLinecap="round" />
-          <circle cx="20" cy="28.6" r="2.3" fill="#fff" />
-        </>
-      )}
-      {tone === 'warn' && <path d="M13 20h14" stroke="#fff" strokeWidth="3.8" strokeLinecap="round" />}
-    </svg>
-  )
-}
 
-function Hero({ t, onCheck, onScan }: { t: Dict; onCheck: (batch: string) => Promise<void>; onScan: () => void }) {
+function Hero({ t, lang, onCheck, onScan }: { t: Dict; lang: Lang; onCheck: (batch: string) => Promise<void>; onScan: () => void }) {
   const [batch, setBatch] = useState('')
   const [busy, setBusy] = useState(false)
   const go = async (b: string) => {
@@ -253,6 +263,11 @@ function Hero({ t, onCheck, onScan }: { t: Dict; onCheck: (batch: string) => Pro
           <h1 lang="hi">पहले <em>जाँचो</em>,<br />फिर खाओ।</h1>
           <p className="tagline" lang="en">{t.tagline}</p>
           <p className="lede">{t.lede}</p>
+          <button className="scan-cta" onClick={onScan}>
+            <span className="scan-ico"><CameraIcon /></span>
+            <span><b>{t.scanCta}</b><small>{t.scanCtaSub}</small></span>
+          </button>
+          <p className="or">{t.orType}</p>
           <form
             className="box"
             onSubmit={(e) => {
@@ -271,9 +286,6 @@ function Hero({ t, onCheck, onScan }: { t: Dict; onCheck: (batch: string) => Pro
               spellCheck={false}
               maxLength={40}
             />
-            <button type="button" className="scan" onClick={onScan} aria-label={t.scanLong}>
-              <CameraIcon /> <span>{t.scan}</span>
-            </button>
             <button type="submit" className="go" disabled={busy || !batch.trim()}>{busy ? t.checking : t.check}</button>
           </form>
           <div className="try">
@@ -306,9 +318,12 @@ function Hero({ t, onCheck, onScan }: { t: Dict; onCheck: (batch: string) => Pro
               <img className="cam" src={HERO_PHOTO} alt="" loading="eager" fetchPriority="high" />
               <div className="frame"><i className="beam" /></div>
               <div className="sheet">
-                <Mark tone="good" size={46} />
-                <strong>{t.heroSafe}</strong>
-                <span className="code">KT24117B · {t.heroSafeSub}</span>
+                <strong>{fill(t.heroSheetTitle, { n: 3 })}</strong>
+                <ul className="sheet-rows">
+                  <li><Mark tone="good" size={22} /><span><b lang="en">Paracetamol 500</b><small>{t.stOk}</small></span></li>
+                  <li><Mark tone="bad" size={22} /><span><b lang="en">Cough syrup</b><small>{fill(t.stExpired, { m: fmtMonth('2026-10', lang) })}</small></span></li>
+                  <li><Mark tone="warn" size={22} /><span><b lang="en">Cold &amp; flu tablet</b><small>{fill(t.stShared, { other: 'Paracetamol 500' })}</small></span></li>
+                </ul>
                 <span className="chips"><span className="say"><Wave /> {t.heroListen}</span><span>{t.heroDetails}</span></span>
               </div>
             </div>
@@ -319,27 +334,7 @@ function Hero({ t, onCheck, onScan }: { t: Dict; onCheck: (batch: string) => Pro
   )
 }
 
-/** Brand mark: a small saffron sun, the poster's sunburst at icon size. */
-function Sun({ size = 24 }: { size?: number }) {
-  return (
-    <svg className="sunmark" viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
-      {Array.from({ length: 16 }, (_, i) => (
-        <rect key={i} x="19.2" y="1" width="1.6" height="7" rx=".8" fill="currentColor" transform={`rotate(${i * 22.5} 20 20)`} />
-      ))}
-      <circle cx="20" cy="20" r="9.5" fill="currentColor" />
-    </svg>
-  )
-}
 
-function Wave() {
-  return (
-    <svg viewBox="0 0 20 14" width="18" height="13" aria-hidden="true">
-      {[2, 6, 10, 14, 18].map((x, i) => (
-        <rect key={x} x={x - 1} y={[4, 1, 3, 0, 5][i]} width="2" height={[6, 12, 8, 14, 4][i]} rx="1" fill="currentColor" />
-      ))}
-    </svg>
-  )
-}
 
 /** A slow ticker of the real yearly counts, like the credits under a film poster. */
 function Ticker({ t, lang, stats }: { t: Dict; lang: Lang; stats: Stats }) {
@@ -358,26 +353,7 @@ function Ticker({ t, lang, stats }: { t: Dict; lang: Lang; stats: Stats }) {
   )
 }
 
-/** A thin rule with the saffron sun in the middle, the poster's printer's ornament. */
-function Flourish({ light = false }: { light?: boolean }) {
-  return (
-    <div className={`flourish${light ? ' light' : ''}`} aria-hidden="true">
-      <i />
-      <Sun size={18} />
-      <i />
-    </div>
-  )
-}
 
-function SectionHead({ kicker, title, light = false }: { kicker: string; title: string; light?: boolean }) {
-  return (
-    <header className={`shead${light ? ' light' : ''}`}>
-      <p className="eyebrow">{kicker}</p>
-      <h2>{title}</h2>
-      <Flourish light={light} />
-    </header>
-  )
-}
 
 function Proof({ t, lang, stats }: { t: Dict; lang: Lang; stats: Stats }) {
   const years = stats.by_year
@@ -454,7 +430,8 @@ function Verdicts({ t }: { t: Dict }) {
   const items: [Tone, string, string, string][] = [
     ['bad', t.v1, t.v1alt, t.v1d],
     ['warn', t.v2, t.v2alt, t.v2d],
-    ['good', t.v3, t.v3alt, t.v3d],
+    ['warn', t.v3, t.v3alt, t.v3d],
+    ['bad', t.v4, t.v4alt, t.v4d],
   ]
   return (
     <section className="verdicts">
@@ -462,7 +439,7 @@ function Verdicts({ t }: { t: Dict }) {
         <SectionHead kicker={t.verdictsKicker} title={t.verdictsTitle} />
         <div className="tickets">
           {items.map(([tone, name, alt, d], i) => (
-            <article key={tone} className={`ticket ${tone}`}>
+            <article key={name} className={`ticket ${tone}`}>
               <div className="stub">
                 <span className="adm">{String(i + 1).padStart(2, '0')}</span>
                 <Mark tone={tone} size={40} />
@@ -574,65 +551,10 @@ function Credits({ t }: { t: Dict }) {
   )
 }
 
-function CameraIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-      <circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
-    </svg>
-  )
-}
 
-function Confirm({ t, photo, label, onRetake, onSubmit }: { t: Dict; photo?: string; label?: Label; onRetake: () => void; onSubmit: (f: Form) => Promise<void> }) {
-  const [form, setForm] = useState<Form>(() => ({
-    batch: label?.batch_no ?? '',
-    manufacturer: label?.manufacturer ?? '',
-    salts: (label?.salts ?? []).map((s) => [s.name, s.strength].filter(Boolean).join(' ')).join('\n'),
-  }))
-  const [busy, setBusy] = useState(false)
-  const unsure = new Set(label?.unreadable ?? [])
-  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm({ ...form, [k]: k === 'batch' ? e.target.value.toUpperCase() : e.target.value })
 
-  return (
-    <section className="confirm">
-      {photo && (
-        <div className="photo-row">
-          <img src={photo} alt="" />
-          <button className="text-btn" onClick={onRetake}>{t.retake}</button>
-        </div>
-      )}
-      <h1>{t.confirmTitle}</h1>
-      <p className="sub">{t.confirmHint}</p>
-      <form
-        className="paper"
-        onSubmit={async (e) => {
-          e.preventDefault()
-          if (!form.batch.trim()) return
-          setBusy(true)
-          await onSubmit(form)
-          setBusy(false)
-        }}
-      >
-        <label className={unsure.has('batch_no') ? 'unsure' : ''}>
-          <span>{t.batch}</span>
-          <input className="code big-input" value={form.batch} onChange={set('batch')} autoCapitalize="characters" autoComplete="off" spellCheck={false} required maxLength={40} autoFocus={!label} />
-        </label>
-        <label className={unsure.has('manufacturer') ? 'unsure' : ''}>
-          <span>{t.maker} <em>{t.optional}</em></span>
-          <input value={form.manufacturer} onChange={set('manufacturer')} placeholder={t.makerPh} maxLength={200} />
-        </label>
-        <label className={unsure.has('salts') ? 'unsure' : ''}>
-          <span>{t.salts} <em>{t.saltsHint}</em></span>
-          <textarea rows={3} value={form.salts} onChange={set('salts')} />
-        </label>
-        <button className="primary" disabled={busy || !form.batch.trim()}>{busy ? t.checking : t.check}</button>
-      </form>
-    </section>
-  )
-}
-
-function Result({ t, lang, form, result, onAgain }: { t: Dict; lang: Lang; form: Form; result: CheckResult; onAgain: () => void }) {
+function Result({ t, lang, form, result, onAgain, onOpenCabinet }: { t: Dict; lang: Lang; form: Form; result: CheckResult; onAgain: () => void; onOpenCabinet: () => void }) {
+  const [added, setAdded] = useState(false)
   const v = result.batch.verdict
   const top = result.batch.hits[0]
   const bans = result.combination.banned
@@ -708,6 +630,21 @@ function Result({ t, lang, form, result, onAgain }: { t: Dict; lang: Lang; form:
 
       {bans.length === 0 && result.combination.checked && <p className="note ok">✓ {t.comboOk}</p>}
 
+      <div className="save-row">
+        {added ? (
+          <button className="pill-btn" onClick={onOpenCabinet}>✓ {t.added} · {t.cabOpen}</button>
+        ) : (
+          <button
+            className="pill-btn"
+            onClick={() => {
+              cabinet.add([{ id: newId(), batch: form.batch.trim().toUpperCase(), manufacturer: form.manufacturer.trim(), product: result.batch.hits[0]?.product_name ?? '', salts: form.salts.split(/\n|\+/).map((x) => x.trim()).filter(Boolean), expiry: '', addedAt: new Date().toISOString() }])
+              setAdded(true)
+            }}
+          >
+            + {t.addToCabinet}
+          </button>
+        )}
+      </div>
       <button className="secondary" onClick={onAgain}>{t.again}</button>
       <p className="note center">
         {fill(t.checkedAgainst, {
@@ -721,43 +658,3 @@ function Result({ t, lang, form, result, onAgain }: { t: Dict; lang: Lang; form:
   )
 }
 
-function Listen({ t, lang, payload }: { t: Dict; lang: Lang; payload: Record<string, unknown> }) {
-  const [playing, setPlaying] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [msg, setMsg] = useState<string | null>(null)
-  const audio = useRef<HTMLAudioElement | null>(null)
-  useEffect(() => () => audio.current?.pause(), [])
-
-  async function play(code: string) {
-    audio.current?.pause()
-    if (playing === code) return setPlaying(null)
-    setPlaying(code)
-    setLoading(true)
-    setMsg(null)
-    try {
-      const a = new Audio(URL.createObjectURL(await api.speak({ ...payload, lang: code })))
-      audio.current = a
-      a.onended = () => setPlaying(null)
-      await a.play()
-    } catch (e) {
-      setPlaying(null)
-      setMsg(e instanceof ApiError && e.message !== 'error' ? e.message : t.errorGeneric)
-    } finally {
-      setLoading(false)
-    }
-  }
-  const mine = lang
-  const other: Lang = lang === 'hi' ? 'en' : 'hi'
-  const on = (c: string) => playing === c
-  return (
-    <div className="listen">
-      <button className="primary" onClick={() => play(mine)} aria-pressed={on(mine)}>
-        {on(mine) && loading ? <span className="spin" /> : <Wave />} {on(mine) && !loading ? t.stop : t.listen}
-      </button>
-      <button className="pill-btn" onClick={() => play(other)} lang={other} aria-pressed={on(other)}>
-        {on(other) ? t.stop : other === 'hi' ? t.listenHindi : t.listenEnglish}
-      </button>
-      {msg && <p className="note">{msg}</p>}
-    </div>
-  )
-}

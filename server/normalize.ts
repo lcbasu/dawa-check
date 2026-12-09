@@ -87,3 +87,28 @@ export function saltName(raw: string): string {
 export function saltKey(salts: string[]): string {
   return [...new Set(salts.map(saltName).filter(Boolean))].sort().join('+')
 }
+
+/**
+ * Expiry as printed -> "YYYY-MM". Indian packs print "04/2028", "04/28", "APR-2028", "Apr.28", "EXP 04 2028".
+ * A medicine expires at the end of the printed month.
+ */
+export function expiryMonth(raw: string | null | undefined): string | null {
+  const s = (raw ?? '').toUpperCase().replace(/\b(EXP(IRY)?|USE BEFORE|BEST BEFORE|DATE)\b\.?:?/g, ' ').trim()
+  const year = (y: string) => (y.length === 2 ? 2000 + Number(y) : Number(y))
+  const ok = (y: number, m: number) => (m >= 1 && m <= 12 && y >= 2000 && y <= 2099 ? `${y}-${String(m).padStart(2, '0')}` : null)
+  let m = /^(?:\d{1,2}[\/\-. ])?(\d{1,2})\s*[\/\-. ]\s*(\d{4}|\d{2})$/.exec(s)
+  if (m) return ok(year(m[2]), Number(m[1]))
+  m = /^([A-Z]{3})[A-Z]*\.?\s*[\/\-. ]?\s*(\d{4}|\d{2})$/.exec(s)
+  if (m && MONTHS[m[1]]) return ok(year(m[2]), MONTHS[m[1]])
+  return null
+}
+
+/** 'expired' after the printed month ends; 'soon' if it ends within `days`; otherwise 'ok'. */
+export function expiryStatus(month: string | null, today = new Date(), days = 30): 'expired' | 'soon' | 'ok' | 'unknown' {
+  if (!month) return 'unknown'
+  const [y, m] = month.split('-').map(Number)
+  const end = Date.UTC(y, m, 1) // first instant after the expiry month
+  const now = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate())
+  if (now >= end) return 'expired'
+  return end - now <= days * 86_400_000 ? 'soon' : 'ok'
+}

@@ -1,34 +1,37 @@
 # Dawa Check
 
-**Is your medicine on the government's failed list?**
+**Check every medicine in the house, and keep watching them.**
 
-Photograph the back of an Indian medicine strip. Dawa Check reads the batch number, maker and ingredients, then checks them against:
+Lay the strips from the medicine drawer side by side and take one photo. Dawa Check reads every pack and checks each one for four things:
 
-- every **Not of Standard Quality** and **spurious** drug alert India's regulator (CDSCO) has published since January 2019, about 7,300 failed batches, and
-- every **fixed-dose combination banned** under Section 26A of the Drugs and Cosmetics Act that is still in force.
+| Check | Against | Example |
+|---|---|---|
+| **On the failed list** | every Not of Standard Quality and spurious (fake) drug alert India's regulator, CDSCO, has published since January 2019: about 7,300 batches | "Dolopar 500, batch PCTJ26008, failed a dissolution test" |
+| **Past its date** | the expiry printed on the foil | "Coldnil expired in October 2026" |
+| **The same medicine twice** | the other packs in the cabinet | "Paracetamol is in 2 of your medicines": a cold tablet plus a fever tablet is a common accidental double dose |
+| **A banned mix** | every fixed-dose combination banned under Section 26A that is still in force | |
 
-It reads the result aloud in **Hindi or English**, for people who can't read the small print.
+Then it **keeps watching**. The medicines stay on the phone; with alerts on, each new CDSCO list is matched against every saved batch and the phone gets a notification if one appears. The answer is read aloud in **Hindi or English** for people who can't read the small print.
 
 Built on AWS Amplify Gen 3, Amazon Nova 2 Lite and Amazon Polly.
 
 ## Why
 
-CDSCO publishes a list of failed batches every month: tablets that don't dissolve, wrong strength, fakes. The list sits on a government website as a table almost nobody reads. The medicine is often still on the shelf. Dawa Check puts that list behind a phone camera.
+A batch reaches CDSCO's list months after it was sampled, when most strips are already at home. Checking once, at the shop, misses that. And a single batch lookup almost always says "not on the list", which helps nobody. A cabinet that is checked on four counts, and re-checked every month, is useful on most scans and catches the failure when it is finally published.
 
 ## How it works
 
 | Step | What happens | Who decides |
 |---|---|---|
-| 1. Photo | Amazon Nova 2 Lite copies the batch, maker, product and ingredients off the label as JSON. | Nova transcribes. It never judges. |
-| 2. Confirm | The user checks the reading and fixes any wrong character. Fields Nova was unsure of are highlighted. | The user |
-| 3. Match | Exact batch match, a look-alike match (`0/O`, `1/I/L`, `8/B`, `5/S`…), and a manufacturer similarity check (Postgres `pg_trgm`). Ingredients are normalised and compared as a set with the banned list. | Deterministic code. No AI in the verdict. |
-| 4. Hear it | A fixed sentence template is filled in and spoken by Amazon Polly (voice Kajal, Hindi and Indian English). | |
-
-Verdicts: **failed** (batch and maker match), **check the maker** (batch matches a different company), **look-alike** (one easily-confused character away), **not on the list**.
+| 1. Photo | Amazon Nova 2 Lite copies batch, maker, brand, ingredients and expiry off **every pack in the photo** as JSON. | Nova transcribes. It never judges. |
+| 2. Review | One card per pack. The user fixes any misread character. | The user |
+| 3. Check | Exact and look-alike batch match (`0/O`, `1/I`, `8/B`…) with a manufacturer similarity check (Postgres `pg_trgm`); expiry parsed from any printed format; ingredients normalised and compared across packs and with the banned list. | Deterministic code. No AI in any verdict. |
+| 4. Hear it | A fixed sentence template summarises the cabinet, spoken by Amazon Polly (voice Kajal, Hindi and Indian English). | |
+| 5. Watch | With alerts on, the phone's Web Push address and its batch numbers are stored. Each CDSCO sync matches new alerts against them and sends a notification. | Same matcher, same threshold |
 
 ## Architecture
 
-### One check, end to end
+### One photo, end to end
 
 ```mermaid
 sequenceDiagram
@@ -40,28 +43,48 @@ sequenceDiagram
     participant DB as Postgres<br/>Amplify Gen 3 backend
     participant P as Amazon Polly<br/>voice Kajal
 
-    U->>W: Photograph the back of the strip
-    W->>W: Shrink the photo on the phone
+    U->>W: Photograph the strips, side by side
     W->>A: POST /api/read-label
-    A->>A: Daily cap check, salted IP hash
-    A->>N: Image in, ask for JSON
-    N-->>A: Batch, maker, product, ingredients
-    A-->>W: The reading. The photo is not stored.
-    U->>W: Check the reading, fix any character
-    W->>A: POST /api/check
-    A->>DB: Exact batch, look-alike batch, maker similarity (pg_trgm), banned combinations
-    DB-->>A: Matching alerts
-    A-->>W: Verdict: failed, check the maker, look-alike or not on the list
+    A->>N: Image in, ask for one JSON item per pack
+    N-->>A: Batch, maker, brand, ingredients, expiry for each pack
+    A-->>W: The readings. The photo is not stored.
+    U->>W: Check each card, fix any character
+    W->>W: Save to the cabinet on this phone
+    W->>A: POST /api/cabinet/check with every saved medicine
+    A->>DB: Batch matches, maker similarity, banned combinations
+    A->>A: Expiry status, same ingredient across packs
+    A-->>W: A finding per medicine, plus the summary
     U->>W: Tap Listen
-    W->>A: POST /api/speak with verdict and language
-    A->>A: Fill a fixed sentence template, Hindi or English
-    A->>P: SynthesizeSpeech, neural
-    P-->>A: MP3
-    A-->>W: Audio, cached
-    W-->>U: The answer, read aloud
+    W->>A: POST /api/speak with the summary counts
+    A->>P: Fixed template, Hindi or English
+    P-->>W: The cabinet, read aloud
+    U->>W: Turn on alerts
+    W->>A: POST /api/watch with the push address and batch numbers
+    A->>DB: Store watcher and watched batches
 ```
 
-No AI decides the verdict. Nova only copies text off the label. The match is plain code and SQL.
+### Every month, when CDSCO publishes
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant G as GitHub Action, weekly
+    participant A as API in ap-south-1
+    participant C as CDSCO public data
+    participant DB as Postgres
+    participant PS as Browser push service<br/>FCM, Apple, Mozilla
+    actor U as The phone that saved the batch
+
+    G->>A: POST /api/admin/sync, Bearer token
+    A->>C: Fetch the latest months
+    C-->>A: New failed and fake batches
+    A->>DB: Insert new alerts, returning their ids
+    A->>DB: Match ids against watched batches, same company only
+    A->>PS: Web Push, VAPID-signed, encrypted
+    PS-->>U: Your saved medicine has failed a test
+```
+
+No AI decides anything. Nova only copies text off the labels. Every finding is plain code and SQL.
 
 ### Infrastructure, from an empty AWS account
 
@@ -79,8 +102,8 @@ flowchart TB
     subgraph AMP["AWS Amplify Gen 3 app: dawa-check, ap-south-1 Mumbai"]
         WAF["Managed firewall + HTTPS"]
         WEB["Static site<br/>React + Vite"]
-        API["Server on /api<br/>Node + Hono<br/>IAM role: logs, own backend, Nova, Polly only<br/>Secrets: SYNC_TOKEN, RATE_LIMIT_SALT"]
-        PG[("Postgres backend<br/>alerts · banned_fdc · sync_runs · usage_counters<br/>RLS on, no client grants")]
+        API["Server on /api<br/>Node + Hono<br/>IAM role: logs, own backend, Nova, Polly only<br/>Secrets: SYNC_TOKEN, RATE_LIMIT_SALT, VAPID_PRIVATE_KEY"]
+        PG[("Postgres backend<br/>alerts · banned_fdc · watchers · watched_batches<br/>sync_runs · usage_counters<br/>RLS on, no client grants")]
         WAF --> WEB
         WAF --> API
         API --> PG
@@ -89,6 +112,7 @@ flowchart TB
     BED["Amazon Bedrock<br/>Nova 2 Lite"]
     POL["Amazon Polly<br/>voice Kajal"]
     CDSCO["CDSCO public data<br/>NSQ and spurious alerts · banned FDCs"]
+    PUSH["Browser push services<br/>FCM · Apple · Mozilla"]
     ACT["GitHub Action, weekly<br/>POST /api/admin/sync"]
 
     S3 -->|POST /api/admin/sync| AMP
@@ -96,12 +120,15 @@ flowchart TB
     API -->|label photo| BED
     API -->|verdict sentence| POL
     API -->|pulls new alerts| CDSCO
+    API -->|alerts, Web Push| PUSH
+    PUSH -.->|notification| PHONE
     ACT --> WAF
 ```
 
 - **Data stays server-side.** Every table has row level security on and no grants, so the browser-facing Data API serves nothing. Only the server reads the database.
 - **No open AI or speech proxy.** `/api/speak` builds its sentence from a fixed template, so it can't be used as free text-to-speech. Label reading and speech have per-caller and global daily caps (IP hashed with a salted, daily-rotating key; raw IPs are never stored).
 - **Photos are not stored.** The image goes to Nova and is discarded.
+- **The cabinet lives on the phone.** Medicines are kept in the browser's storage. Turning on alerts sends only batch numbers, company keys and the phone's Web Push address: no name, no phone number, no account. Push is sent only to the known browser push services, so a stored address can't be aimed at another host.
 - **Least privilege.** The app's IAM role can write its own logs, reach its own backend, invoke one model and call Polly. Nothing else.
 
 ## Run it locally

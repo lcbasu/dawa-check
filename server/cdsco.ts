@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { query } from './db.js'
+import { notifyNewAlerts } from './push.js'
 import { batchKey, batchSkeleton, manufacturerKey, reportMonth } from './normalize.js'
 
 // CDSCO's public NSQ alert page (cdsco.gov.in > Notifications > NSQ Alerts)
@@ -77,21 +78,22 @@ export async function fetchMonth(kind: Kind, year: number, month: number): Promi
   return (JSON.parse(text).aaData ?? []) as Raw[]
 }
 
-export async function upsert(rows: AlertRow[]): Promise<number> {
-  if (!rows.length) return 0
+/** Insert new alerts; returns the ids of rows that were not already stored. */
+export async function upsert(rows: AlertRow[]): Promise<number[]> {
+  if (!rows.length) return []
   const cols = Object.keys(rows[0]) as (keyof AlertRow)[]
-  let added = 0
+  const added: number[] = []
   for (let i = 0; i < rows.length; i += 200) {
     const chunk = rows.slice(i, i + 200)
     const params: unknown[] = []
     const values = chunk
       .map((r) => `(${cols.map((c) => (params.push(r[c]), `$${params.length}`)).join(',')})`)
       .join(',')
-    const res = await query(
-      `insert into public.alerts (${cols.join(',')}) values ${values} on conflict (source_hash) do nothing`,
+    const res = await query<{ id: string }>(
+      `insert into public.alerts (${cols.join(',')}) values ${values} on conflict (source_hash) do nothing returning id`,
       params,
     )
-    added += res.rowCount ?? 0
+    added.push(...res.rows.map((r) => Number(r.id)))
   }
   return added
 }
@@ -109,14 +111,16 @@ export function monthRange(from: string, to: string): [number, number][] {
 /** Store raw CDSCO rows that an operator fetched elsewhere (see scripts/backfill.sh). Normalisation stays here. */
 export async function importRaw(kind: Kind, raw: Raw[]) {
   const rows = raw.map((r) => toRow(kind, r)).filter((r): r is AlertRow => r !== null)
-  return { seen: raw.length, added: await upsert(rows) }
+  const ids = await upsert(rows)
+  const alerted = await notifyNewAlerts(ids)
+  return { seen: raw.length, added: ids.length, alerted }
 }
 
 export async function sync(from: string, to: string) {
   const run = await query<{ id: number }>('insert into public.sync_runs default values returning id')
   const runId = run.rows[0].id
   let seen = 0
-  let added = 0
+  const ids: number[] = []
   const errors: string[] = []
   const months = monthRange(from, to)
   for (const [y, m] of months) {
@@ -125,7 +129,7 @@ export async function sync(from: string, to: string) {
         const raw = await fetchMonth(kind, y, m)
         const rows = raw.map((r) => toRow(kind, r)).filter((r): r is AlertRow => r !== null)
         seen += raw.length
-        added += await upsert(rows)
+        ids.push(...(await upsert(rows)))
       } catch (err) {
         const e = err as Error & { cause?: { code?: string; message?: string } }
         errors.push(`${kind} ${y}-${m}: ${e.message}${e.cause ? ` (${e.cause.code ?? e.cause.message})` : ''}`)
@@ -135,7 +139,12 @@ export async function sync(from: string, to: string) {
   }
   await query(
     `update public.sync_runs set finished_at = now(), months = $2, rows_seen = $3, rows_added = $4, ok = $5, note = $6 where id = $1`,
-    [runId, months.length, seen, added, errors.length === 0, errors.slice(0, 5).join('; ') || null],
+    [runId, months.length, seen, ids.length, errors.length === 0, errors.slice(0, 5).join('; ') || null],
   )
-  return { months: months.length, seen, added, errors }
+  // Tell every phone watching one of the new batches. A failed push never fails the sync.
+  const alerted = await notifyNewAlerts(ids).catch((err) => {
+    console.error(JSON.stringify({ level: 'error', path: 'notify', message: (err as Error).message }))
+    return 0
+  })
+  return { months: months.length, seen, added: ids.length, alerted, errors }
 }

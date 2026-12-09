@@ -1,0 +1,16 @@
+{
+  "name": "Dawa Check",
+  "short_name": "Dawa Check",
+  "description": "Check your family's medicines against India's failed-drug alerts, and keep watching them.",
+  "start_url": "/#cabinet",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf4ea",
+  "theme_color": "#5e0b1d",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

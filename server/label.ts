@@ -21,7 +21,9 @@ export const Label = z.object({
 export type Label = z.infer<typeof Label>
 
 const INSTRUCTIONS = `You transcribe Indian medicine packaging (strips, bottles, cartons). Read only what is printed.
-Return one JSON object and nothing else, with these keys:
+The photo may show one pack or several laid side by side. Return one JSON object and nothing else:
+{"items": [ ...one object per distinct pack... ]}
+Two strips of the same medicine with the same batch number are one item. Each item has these keys:
 - batch_no: the code after "B.No.", "Batch No.", "Lot", "B.N." or similar. Copy every character exactly; keep letters and digits as printed.
 - manufacturer: the company after "Mfd. by", "Manufactured by" or "Mkt. by" (prefer "Mfd. by"). Company name only, no address.
 - product_name: a short generic name with dosage form, e.g. "Paracetamol Tablets IP 500 mg". Not the composition sentence.
@@ -32,7 +34,10 @@ Return one JSON object and nothing else, with these keys:
 - unreadable: names of the fields above you could not read with confidence.
 Use null for anything not visible. Never guess a character: if a character is unclear, still give your best reading and add the field to "unreadable".`
 
-export async function readLabel(image: Uint8Array, format: 'jpeg' | 'png' | 'webp'): Promise<Label> {
+export const Labels = z.object({ items: z.array(Label).max(12) })
+
+/** Every pack in the photo, in reading order. An empty list means no medicine packaging was found. */
+export async function readLabels(image: Uint8Array, format: 'jpeg' | 'png' | 'webp'): Promise<Label[]> {
   const res = await client.send(
     new ConverseCommand({
       modelId,
@@ -40,13 +45,15 @@ export async function readLabel(image: Uint8Array, format: 'jpeg' | 'png' | 'web
       messages: [
         {
           role: 'user',
-          content: [{ image: { format, source: { bytes: image } } }, { text: 'Transcribe this label as JSON.' }],
+          content: [{ image: { format, source: { bytes: image } } }, { text: 'Transcribe every medicine pack in this photo as JSON.' }],
         },
       ],
-      inferenceConfig: { maxTokens: 800, temperature: 0 },
+      inferenceConfig: { maxTokens: 3000, temperature: 0 },
     }),
   )
   const text = res.output?.message?.content?.map((c) => c.text ?? '').join('') ?? ''
-  const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)
-  return Label.parse(JSON.parse(json))
+  const json = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
+  // Tolerate a single bare label, which some replies still return for a one-pack photo.
+  const items = Labels.parse(Array.isArray(json?.items) ? json : { items: [json] }).items
+  return items.filter((i) => i.is_medicine_label && (i.batch_no || i.product_name || i.brand_name))
 }
