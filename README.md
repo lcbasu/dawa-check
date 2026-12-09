@@ -67,55 +67,36 @@ No AI decides the verdict. Nova only copies text off the label. The match is pla
 
 ```mermaid
 flowchart TB
-    subgraph DEV["Your machine"]
-        direction TB
-        S1["1. scripts/setup-aws.sh<br/>reads the account from your credentials"]
+    subgraph OPS["Setup, once, from your machine"]
+        S1["1. scripts/setup-aws.sh<br/>IAM roles, app, secrets.<br/>Account read from your credentials."]
         S2["2. aws amplifygen3 deploy<br/>migrations + build"]
-        S3["3. scripts/backfill.sh<br/>loads alerts since 2019"]
+        S3["3. scripts/backfill.sh<br/>CDSCO alerts since 2019"]
+        S1 --> S2 --> S3
     end
 
-    subgraph GH["GitHub, public repo"]
-        direction TB
-        REPO["Source, no account IDs<br/>no secrets"]
-        ACT["Weekly Action<br/>secrets: URL + SYNC_TOKEN"]
-    end
-
-    subgraph AWS["Your AWS account, one region"]
-        direction TB
-        IAM["IAM role per environment<br/>logs, own backend, Nova, Polly only"]
-        subgraph AMP["AWS Amplify Gen 3 app: dawa-check"]
-            direction TB
-            WAF["Managed firewall + HTTPS"]
-            WEB["Static site<br/>dist/"]
-            API["Server compute<br/>build/server.mjs on /api"]
-            PG[("Postgres backend<br/>alerts, banned_fdc,<br/>sync_runs, usage_counters<br/>RLS on, no client grants")]
-            VARS["Variables and secrets<br/>SYNC_TOKEN, RATE_LIMIT_SALT,<br/>BEDROCK_MODEL_ID"]
-        end
-        BED["Amazon Bedrock<br/>Nova 2 Lite"]
-        POL["Amazon Polly"]
-        LOG["CloudWatch Logs"]
-    end
-
-    CDSCO["CDSCO public data<br/>monthly NSQ and spurious alerts,<br/>banned FDC notifications"]
     PHONE(["People, on any phone"])
 
-    S1 -->|creates| IAM
-    S1 -->|creates app, sets| VARS
-    S2 -->|deploys| AMP
-    S3 -->|POST /api/admin/sync| API
-    REPO --> S2
-    ACT -->|"weekly, Bearer token"| API
+    subgraph AMP["AWS Amplify Gen 3 app: dawa-check, in your AWS account"]
+        WAF["Managed firewall + HTTPS"]
+        WEB["Static site<br/>React + Vite"]
+        API["Server on /api<br/>Node + Hono<br/>IAM role: logs, own backend, Nova, Polly only<br/>Secrets: SYNC_TOKEN, RATE_LIMIT_SALT"]
+        PG[("Postgres backend<br/>alerts · banned_fdc · sync_runs · usage_counters<br/>RLS on, no client grants")]
+        WAF --> WEB
+        WAF --> API
+        API --> PG
+    end
 
+    BED["Amazon Bedrock<br/>Nova 2 Lite"]
+    POL["Amazon Polly<br/>voice Kajal"]
+    CDSCO["CDSCO public data<br/>NSQ and spurious alerts · banned FDCs"]
+    ACT["GitHub Action, weekly<br/>POST /api/admin/sync"]
+
+    S3 -->|POST /api/admin/sync| AMP
     PHONE -->|HTTPS| WAF
-    WAF --> WEB
-    WAF --> API
-    API -->|reads and writes| PG
-    API -->|reads| VARS
     API -->|label photo| BED
     API -->|verdict sentence| POL
-    API -->|logs| LOG
     API -->|fetch new alerts| CDSCO
-    IAM -. assumed by .-> API
+    ACT --> WAF
 ```
 
 - **Data stays server-side.** Every table has row level security on and no grants, so the browser-facing Data API serves nothing. Only the server reads the database.
